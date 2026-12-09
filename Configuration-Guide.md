@@ -1,4 +1,4 @@
-# Configuration Guide
+# 🎨 Configuration Guide
 
 Every setting in Hyprimate has a sensible default, so you only need to configure the things you want to change. This guide walks through the essentials without dumping hundreds of knobs on you at once.
 
@@ -7,7 +7,7 @@ Every setting in Hyprimate has a sensible default, so you only need to configure
 
 ---
 
-## The 30-Second Version
+## ⚡ The 30-Second Version
 
 Settings live inside your Hyprland Lua config under `plugin.hyprimate`:
 
@@ -23,7 +23,7 @@ hl.config({
 })
 ```
 
-> [!NOTE]
+> [!IMPORTANT]
 > Hyprimate registers its config keys when the plugin loads. If you just installed it, run `hyprpm reload` once before adding `plugin.hyprimate` settings, then reload your config.
 
 Everything falls into three top-level tables:

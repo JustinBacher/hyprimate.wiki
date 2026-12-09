@@ -1,8 +1,8 @@
-# Getting Started
+# 🚀 Getting Started
 
 Hyprimate builds against your installed version of **Hyprland 0.57+** (using the Lua config). If you're missing build dependencies on your distro, check [Requirements](Requirements) first.
 
-> [!NOTE]
+> [!IMPORTANT]
 > Hyprland plugins must match your exact Hyprland build. Whenever Hyprland updates, run `hyprpm update` (or rebuild your Nix flake / manual build) so Hyprimate stays in sync.
 
 ---

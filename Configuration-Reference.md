@@ -1,4 +1,4 @@
-# Configuration Reference
+# 📖 Configuration Reference
 
 Complete, auto-generated catalog of every setting registered by Hyprimate, along with defaults, valid ranges, and the full default Lua configuration.
 

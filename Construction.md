@@ -1,5 +1,6 @@
-# Construction
+# 🏗️ Construction
 
+> [!NOTE]
 > **Experimental window style** · Open, move, resize, and close
 
 <p align="center">

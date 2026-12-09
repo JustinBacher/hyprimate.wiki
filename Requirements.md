@@ -1,4 +1,4 @@
-# Requirements
+# 📦 Requirements
 
 Because Hyprimate compiles locally against your installed Hyprland headers, you need:
 

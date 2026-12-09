@@ -1,4 +1,4 @@
-# Burn
+# 🔥 Burn
 
 > [!NOTE]
 > **Work in progress** — Burn is actively being developed; its visuals and settings may change. *Preview coming soon.*

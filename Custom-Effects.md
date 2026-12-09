@@ -1,4 +1,4 @@
-# Custom Effects
+# ⚡ Custom Effects
 
 Don't see the animation you're picturing? **You can build your own.**
 

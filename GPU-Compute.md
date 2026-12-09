@@ -1,4 +1,4 @@
-# GPU Compute
+# 🧮 GPU Compute
 
 When your effect needs thousands of particles, cellular grids, or persistent fields updated every frame, Hyprimate's **portable GPU compute** runs simulation kernels right alongside your rendering passes—with no extra EGL context and no CPU readback.
 

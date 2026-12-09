@@ -1,4 +1,4 @@
-# Smoke
+# 💨 Smoke
 
 > **Window style** · Open, move, and close
 

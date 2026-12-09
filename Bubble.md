@@ -1,4 +1,4 @@
-# Bubble
+# 🫧 Bubble
 
 > **Window style** · Open, move, and close
 

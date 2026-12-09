@@ -1,4 +1,4 @@
-# WASM Effects
+# 🧩 WASM Effects
 
 Need complex CPU-side state, custom physics solvers, procedural meshes, or off-thread simulation? Manifest **version 2** lets an effect package embed a **WebAssembly (`wasm32`)** module alongside its GLSL shaders and GPU compute passes.
 

@@ -1,4 +1,4 @@
-# Shader Effects (GLSL)
+# 🌈 Shader Effects (GLSL)
 
 The fastest way to create a custom animation is a **GLSL ES 3.00 shader package**: a folder containing an `effect.json` manifest and a fragment (and optionally vertex) shader.
 

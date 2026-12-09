@@ -1,4 +1,4 @@
-# Planet Hop
+# 🪐 Planet Hop
 
 > [!NOTE]
 > **Work in progress** — Planet Hop is actively being developed; its visuals and settings may change.

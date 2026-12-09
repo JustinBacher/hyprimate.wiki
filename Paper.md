@@ -1,4 +1,4 @@
-# Paper
+# 📄 Paper
 
 > **Window style** · Open, move, resize, and close
 

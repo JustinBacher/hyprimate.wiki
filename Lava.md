@@ -1,4 +1,4 @@
-# Lava
+# 🌋 Lava
 
 > [!NOTE]
 > **Work in progress** — Lava is actively being developed; its visuals and settings may change. *Preview coming soon.*

@@ -1,4 +1,4 @@
-# Cloth
+# 🧵 Cloth
 
 > **Window style** · Open, move, and close
 

@@ -1,4 +1,4 @@
-# Swarm
+# 🕷️ Swarm
 
 > **Window style** · Open, move, and close
 

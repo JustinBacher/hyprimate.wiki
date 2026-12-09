@@ -1,5 +1,6 @@
-# Liquid
+# 💧 Liquid
 
+> [!NOTE]
 > **Default window style** · Open, move, and close
 
 <p align="center">

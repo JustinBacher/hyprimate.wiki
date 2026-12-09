@@ -1,6 +1,7 @@
-# Cube
+# 🧊 Cube
 
-> **Workspace transition** · Off by default
+> [!TIP]
+> Workspace transitions are off by default—enable them with `workspace = { enabled = true, style = "cube" }`.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/previews/cube.webp" width="520" alt="Cube transition: workspaces turn on a 3D cube, then inside a room">

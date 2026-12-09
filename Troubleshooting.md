@@ -1,6 +1,9 @@
-# Troubleshooting
+# 🔧 Troubleshooting
 
 Most issues come down to plugin loading order, a Hyprland version mismatch, or Hyprland's built-in wobble fighting Hyprimate. Start with the quick table below.
+
+> [!TIP]
+> **First command to run when anything feels off:** `hyprctl configerrors` — it immediately reports typos, unregistered options, or out-of-range values.
 
 ## Common Issues
 

@@ -1,6 +1,7 @@
-# Rotation
+# 🎡 Rotation
 
-> **Workspace transition** · Off by default
+> [!TIP]
+> Workspace transitions are off by default—enable them with `workspace = { enabled = true, style = "rotation" }`.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/previews/rotation.webp" width="520" alt="Rotation transition: workspaces turn like a wheel">
