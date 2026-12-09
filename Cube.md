@@ -1,0 +1,69 @@
+# Cube
+
+> **Workspace transition** · Off by default
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/previews/cube.webp" width="520" alt="Cube transition: workspaces turn on a 3D cube, then inside a room">
+</p>
+
+The iconic 3D desktop cube, reimagined for Hyprland. Put your workspaces on the outside faces of a rotating **3D cube**, or step inside and spin around the walls of a **room** with `inside_out`.
+
+---
+
+## Quick Setup
+
+```lua
+hl.config({
+    plugin = {
+        hyprimate = {
+            workspace = {
+                enabled = true,
+                style = "cube",
+                options = {
+                    cube = {
+                        variant = "solid",   -- "solid" (outside cube) or "inside_out" (room walls)
+                        duration = 600,
+                        solid = {
+                            cube_tilt = 8,
+                            zoom = 0.3,
+                        },
+                    },
+                },
+            },
+        },
+    },
+})
+```
+
+---
+
+## Solid vs. Inside Out
+
+* **`solid` *(default)*:** Places workspaces on the exterior faces of a 3D cube. Tune `solid.cube_tilt` (`-20°` to `20°`) to tip the cube mid-spin and `solid.zoom` to pull the camera back for more depth.
+* **`inside_out`:** Places you *inside* the cube so workspaces turn like the walls of a room around you. Tune `inside_out.cube_tilt` and `inside_out.zoom` independently.
+
+---
+
+## Tips
+
+* **Custom pacing:** Point `curve` at any Hyprland curve defined via `hl.curve`, and adjust `duration` in milliseconds (`0` skips the transition).
+* **Subtle vs. dramatic tilt:** Even a gentle `cube_tilt = 6` gives the turn a crisp 3D sense of weight without feeling dizzying.
+
+---
+
+## Configuration Options
+
+<!-- BEGIN GENERATED OPTIONS -->
+Lua table: `workspace.options.cube`.
+
+| Setting | Default | Values | What it does |
+|---|---|---|---|
+| `backend` | `"native"` | `native`, `package` | Chooses whether the cube workspace transition uses the native renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native transition. |
+| `variant` | `"solid"` | `solid`, `inside_out` | Changes where workspaces appear: `solid` uses the outside faces of a cube, while `inside_out` uses the walls of a room. |
+| `duration` | `600` | ≥ 0 | Sets how long the cube turn takes in milliseconds. Zero skips the transition. |
+| `curve` | `"default"` | text | Changes the pace of the turn using an animation curve name, as defined with hl.curve. An unknown name keeps the previous valid curve, or uses the default if none was valid. |
+| `solid.cube_tilt` | `0` | -20–20 | Tilts the cube halfway through the turn, in degrees. Positive values tip the workspace face up; zero keeps it level. |
+| `solid.zoom` | `0.25` | 0–1 | Pulls the viewpoint back during the middle of the turn, measured in workspace widths. |
+| `inside_out.cube_tilt` | `0` | -20–20 | Tilts the room halfway through the turn, in degrees. Positive values tip the workspace face up; zero keeps it level. |
+| `inside_out.zoom` | `0.45` | 0–1 | Pulls the viewpoint back inside the room during the middle of the turn. Higher values move it closer to the maximum safe distance. |
+<!-- END GENERATED OPTIONS -->
