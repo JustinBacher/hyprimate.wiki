@@ -6,7 +6,7 @@
   <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/previews/bubble.webp" width="520" alt="Bubble style: a window forms out of small bubbles and later bursts">
 </p>
 
-Windows wear a shimmering, iridescent soap film—inflating out of a lively foam of tiny bubbles when opened, morphing into glossy translucent bubbles with trailing microbubbles as you drag them, and thinning into strands and droplets before popping when closed.
+Windows wear a shimmering, iridescent soap film—inflating out of a lively foam of tiny bubbles when opened, morphing into glossy translucent bubbles with trailing microbubbles as you drag them, and thinning into strands and droplets before popping when closed.[^screen-capture]
 
 ---
 
@@ -77,3 +77,5 @@ Shared by moving, opening and closing: `window.options.bubble`. To change a valu
 | `buoyancy` | `1` | 0–2 | How strongly small bubbles drift upward. Zero removes upward drift, but bubbles can still move with the liquid or when they touch. |
 | `linger` | `0.5` | 0–1 | How long small bubbles last before popping. Higher values leave them around the opened window longer, but all pop within the animation duration. |
 <!-- END GENERATED OPTIONS -->
+
+[^screen-capture]: **Screen-sharing warning (stock Hyprland):** Bubble can refract pixels from behind the animated window. A screen recorder or mirror may copy a frame after the effect is already drawn; Bubble cannot guarantee that Hyprland's screen-sharing exclusion also removes those refracted pixels. Disable Bubble before sharing sensitive content.
