@@ -18,7 +18,7 @@ Lua table: `window`.
 |---|---|---|---|
 | `enabled` | `true` | `true`, `false` | Turns window movement, opening and closing effects on or off. |
 | `during_workspace_switch` | `false` | `true`, `false` | Shows window effects during workspace switches. When off, windows use Hyprland's normal appearance where available until the switch ends. |
-| `style` | `"liquid"` | `liquid`, `paper`, `cloth`, `swarm`, `bubble`, `smoke`, `burn`, `construction` | Chooses the window animation: `liquid` flows like water, `paper` crumples, `cloth` drapes like a curtain, `swarm` scatters into little creatures, `bubble` becomes a soap bubble, `smoke` turns to smoke, `burn` burns away like a page, and `construction` has a tiny crew build the window. Liquid, Paper, Cloth, Bubble, Smoke, Burn and Construction use their bundled packages. Remove any former `backend` settings for these styles. If a package is unavailable, denied, or faults, ordinary compositor presentation remains. Bubble has no bundled effect for resizing alone. |
+| `style` | `"liquid"` | `liquid`, `paper`, `cloth`, `swarm`, `bubble`, `smoke`, `burn`, `construction` | Chooses the window animation: `liquid` flows like water, `paper` crumples, `cloth` drapes like a curtain, `swarm` scatters into little creatures, `bubble` becomes a soap bubble, `smoke` turns to smoke, `burn` burns away like a page, and `construction` has a tiny crew build the window. Construction uses its bundled package; the former `window.open.options.construction.backend`, `window.close.options.construction.backend`, and `window.movement.options.construction.backend` keys have been removed. If the package is unavailable, denied, or faults, ordinary compositor presentation remains. |
 | `movement.enabled` | `true` | `true`, `false` | Turns window movement effects on or off without changing opening or closing effects. |
 | `movement.workspace_movement` | `true` | `true`, `false` | Lets workspace slides trigger window movement effects. Turning this off does not affect ordinary movement, opening or closing. |
 | `open.enabled` | `true` | `true`, `false` | Turns the selected window opening effect on or off without affecting movement. |
@@ -49,6 +49,7 @@ Shared by moving, opening and closing: `window.options.liquid`. To change a valu
 
 | Setting | Default | Values | What it does |
 |---|---|---|---|
+| `backend` | `"package"` | `native`, `package` | **Moving:** Uses the bundled Liquid package by default for translated movement, not resize alone. Choose `native` to use built-in Liquid, which is also used when the package is unavailable.<br>**Opening:** Uses the bundled Liquid package by default for opening with the standard screen edge rule. Custom edge rules and unavailable packages use built-in Liquid; choose `native` to use it for all openings.<br>**Closing:** Uses the bundled Liquid package by default for fixed closing with the standard screen edge rule. Recentered packages, custom edge rules, and unavailable packages use built-in Liquid; choose `native` to use it for all closings. |
 | `strength` | `0.65` | 0–1.5 | **Moving:** Changes how much the window bends like liquid while moving. At zero it moves without bending.<br>**Opening:** Changes the size and bending of the liquid pop-out. Zero removes the pop-out.<br>**Closing:** Changes how much the window bends as it drains away. At zero it closes without the liquid animation. |
 | `viscosity` | `0.75` | 0–1 | **Moving:** Changes how thick and cohesive the liquid looks as the window moves. Higher values make it resist flowing more. |
 | `elasticity` | `0.5` | 0–1 | Changes how quickly the liquid window snaps back into shape. Higher values make it recover faster. |
@@ -405,6 +406,7 @@ hl.config({
                         healing_duration = 1.8,
                     },
                     liquid = {
+                        backend = "package",
                         strength = 0.65,
                         viscosity = 0.75,
                         elasticity = 0.5,
@@ -489,6 +491,115 @@ hl.config({
                             crease_density = 0.5,
                         },
                     },
+<<<<<<< HEAD
+||||||| parent of 26608ea (Regenerate configuration reference for Liquid defaults and Construction retirement)
+                    cloth = {
+                        backend = "native",
+                        strength = 0.65,
+                        springiness = 0,
+                        gravity = 1,
+                        flutter = 0.5,
+                        shading = 0.7,
+                        shine = 0,
+                        variation = 0.5,
+                        -- duration = 1000,
+                        default_animation_edge = "bottom",
+                        edge_bounds = "screen",
+                        side = "auto",
+                    },
+                    bubble = {
+                        backend = "native",
+                        strength = 0.65,
+                        microbubbles = 0.5,
+                        trail = 0.5,
+                        shape = "pillow",
+                        roundness = 1,
+                        shape_speed = 1200,
+                        transparency = 0.88,
+                        -- duration = 1000,
+                    },
+                    smoke = {
+                        backend = "native",
+                        strength = 0.85,
+                        turbulence = 0.65,
+                        trail = 0.65,
+                        -- duration = 1400,
+                        -- direction = "inside",
+                        color = 0x00000000,
+                        density = 1,
+                        variation = 0.5,
+                    },
+                    burn = {
+                        backend = "native",
+                        -- duration = 1000,
+                        variation = 0.7,
+                        fragment_density = 0.55,
+                        ember_density = 0.65,
+                        wind_direction = 0,
+                        wind_strength = 100,
+                        gravity_strength = 300,
+                        scorch_lifetime = 1.4,
+                        healing_duration = 1.8,
+                    },
+                    construction = {
+                        backend = "native",
+                        -- duration = 620,
+                        worker_size = 1,
+                    },
+=======
+                    cloth = {
+                        backend = "native",
+                        strength = 0.65,
+                        springiness = 0,
+                        gravity = 1,
+                        flutter = 0.5,
+                        shading = 0.7,
+                        shine = 0,
+                        variation = 0.5,
+                        -- duration = 1000,
+                        default_animation_edge = "bottom",
+                        edge_bounds = "screen",
+                        side = "auto",
+                    },
+                    bubble = {
+                        backend = "native",
+                        strength = 0.65,
+                        microbubbles = 0.5,
+                        trail = 0.5,
+                        shape = "pillow",
+                        roundness = 1,
+                        shape_speed = 1200,
+                        transparency = 0.88,
+                        -- duration = 1000,
+                    },
+                    smoke = {
+                        backend = "native",
+                        strength = 0.85,
+                        turbulence = 0.65,
+                        trail = 0.65,
+                        -- duration = 1400,
+                        -- direction = "inside",
+                        color = 0x00000000,
+                        density = 1,
+                        variation = 0.5,
+                    },
+                    burn = {
+                        backend = "native",
+                        -- duration = 1000,
+                        variation = 0.7,
+                        fragment_density = 0.55,
+                        ember_density = 0.65,
+                        wind_direction = 0,
+                        wind_strength = 100,
+                        gravity_strength = 300,
+                        scorch_lifetime = 1.4,
+                        healing_duration = 1.8,
+                    },
+                    construction = {
+                        -- duration = 620,
+                        worker_size = 1,
+                    },
+>>>>>>> 26608ea (Regenerate configuration reference for Liquid defaults and Construction retirement)
                     swarm = {
                         -- duration = 0,
                         lone_window_sides = "all",
