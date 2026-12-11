@@ -34,12 +34,9 @@ Install:
 
 ### WebAssembly Runtime Dependencies (Source Builds)
 
-The Nix flake handles Wasmtime and the WASI SDK automatically. When building from source with WASM package support (`HYPRIMATE_ENABLE_WASM=ON`, used by `hyprpm.toml` and `wasm-swarm`), the build also requires:
+When building from source with WASM package support (always on), the build also needs a WASI SDK and the Wasmtime 51 C API SDK. On Linux x86_64/aarch64, CMake downloads pinned, hash-checked copies automatically on first configure when usable ones are not found (network required; reused on later configures and by `hyprpm update`) — nothing extra to install. To provide your own instead, install them and set `WASI_SDK_PATH` / `WASMTIME_ROOT`, or pass `-DHYPRIMATE_FETCH_WASM_SDKS=OFF` to require manual setup.
 
-* **Wasmtime 51 C API SDK** (`WASMTIME_ROOT`)
-* **WASI SDK** (`WASI_SDK_PATH`)
-
-See [WASM Effects](WASM-Effects) for exact setup details.
+See [WASM Effects](WASM-Effects) for exact versions.
 
 ---
 
