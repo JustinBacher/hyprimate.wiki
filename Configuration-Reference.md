@@ -18,7 +18,7 @@ Lua table: `window`.
 |---|---|---|---|
 | `enabled` | `true` | `true`, `false` | Turns window movement, opening and closing effects on or off. |
 | `during_workspace_switch` | `false` | `true`, `false` | Shows window effects during workspace switches. When off, windows use Hyprland's normal appearance where available until the switch ends. |
-| `style` | `"liquid"` | `liquid`, `paper`, `cloth`, `swarm`, `bubble`, `smoke`, `burn`, `construction` | Chooses the window animation: `liquid` flows like water, `paper` crumples, `cloth` drapes like a curtain, `swarm` scatters into little creatures, `bubble` becomes a soap bubble, `smoke` turns to smoke, `burn` burns away like a page, and `construction` has a tiny crew build the window. Liquid, Paper and Construction use their bundled packages. Remove any former `backend` settings for these styles. If their package is unavailable, denied, or faults, ordinary compositor presentation remains. |
+| `style` | `"liquid"` | `liquid`, `paper`, `cloth`, `swarm`, `bubble`, `smoke`, `burn`, `construction` | Chooses the window animation: `liquid` flows like water, `paper` crumples, `cloth` drapes like a curtain, `swarm` scatters into little creatures, `bubble` becomes a soap bubble, `smoke` turns to smoke, `burn` burns away like a page, and `construction` has a tiny crew build the window. Liquid, Paper, Burn and Construction use their bundled packages. Remove any former `backend` settings for these styles. If their package is unavailable, denied, or faults, ordinary compositor presentation remains. |
 | `movement.enabled` | `true` | `true`, `false` | Turns window movement effects on or off without changing opening or closing effects. |
 | `movement.workspace_movement` | `true` | `true`, `false` | Lets workspace slides trigger window movement effects. Turning this off does not affect ordinary movement, opening or closing. |
 | `open.enabled` | `true` | `true`, `false` | Turns the selected window opening effect on or off without affecting movement. |
@@ -205,11 +205,10 @@ Shared by moving, opening and closing: `window.options.smoke`. To change a value
 > [!NOTE]
 > Burn is a work in progress. Its behavior and settings may change.
 
-Shared by moving, opening and closing: `window.options.burn`. To change a value for one animation only, set it under `window.open.options.burn`, `window.close.options.burn` or `window.movement.options.burn`.
+Shared by moving, opening and closing: `window.options.burn`. To change a value for one animation only, set it under `window.open.options.burn` or `window.close.options.burn`.
 
 | Setting | Default | Values | What it does |
 |---|---|---|---|
-| `backend` | `"native"` | `native`, `package` | **Moving:** Chooses whether movement uses the native burn renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native renderer for this case only.<br>**Opening:** Chooses whether opening uses the native burn renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native renderer for this case only.<br>**Closing:** Chooses whether closing uses the native burn renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native renderer for this case only. |
 | `duration` | opening `1000`, closing `1500` | ≥ 0 | **Opening:** Sets how long the opening takes to burn a hole that reveals the window, in milliseconds. Zero skips the plugin transition.<br>**Closing:** Sets how long the closing window takes to burn away, in milliseconds. Detached pieces cool separately; zero skips the plugin transition. |
 | `variation` | `0.7` | 0–1 | Changes how unevenly the fire spreads across the window. |
 | `fragment_density` | `0.55` | 0–1 | Changes how many pieces break away from the burning window or wallpaper. Zero stops the pieces. |
@@ -433,8 +432,11 @@ hl.config({
                         density = 1,
                         variation = 0.5,
                     },
+                    construction = {
+                        -- duration = 620,
+                        worker_size = 1,
+                    },
                     burn = {
-                        backend = "native",
                         -- duration = 1000,
                         variation = 0.7,
                         fragment_density = 0.55,
@@ -444,10 +446,6 @@ hl.config({
                         gravity_strength = 300,
                         scorch_lifetime = 1.4,
                         healing_duration = 1.8,
-                    },
-                    construction = {
-                        -- duration = 620,
-                        worker_size = 1,
                     },
                     liquid = {
                         strength = 0.65,
