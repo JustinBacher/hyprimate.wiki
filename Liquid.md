@@ -60,7 +60,6 @@ Shared by moving, opening and closing: `window.options.liquid`. To change a valu
 
 | Setting | Default | Values | What it does |
 |---|---|---|---|
-| `backend` | `"package"` | `native`, `package` | **Moving:** Uses the bundled Liquid package by default for translated movement, not resize alone. Choose `native` to use built-in Liquid, which is also used when the package is unavailable.<br>**Opening:** Uses the bundled Liquid package by default for opening with the standard screen edge rule. Custom edge rules and unavailable packages use built-in Liquid; choose `native` to use it for all openings.<br>**Closing:** Uses the bundled Liquid package by default for fixed closing with the standard screen edge rule. Recentered packages, custom edge rules, and unavailable packages use built-in Liquid; choose `native` to use it for all closings. |
 | `strength` | `0.65` | 0–1.5 | **Moving:** Changes how much the window bends like liquid while moving. At zero it moves without bending.<br>**Opening:** Changes the size and bending of the liquid pop-out. Zero removes the pop-out.<br>**Closing:** Changes how much the window bends as it drains away. At zero it closes without the liquid animation. |
 | `viscosity` | `0.75` | 0–1 | **Moving:** Changes how thick and cohesive the liquid looks as the window moves. Higher values make it resist flowing more. |
 | `elasticity` | `0.5` | 0–1 | Changes how quickly the liquid window snaps back into shape. Higher values make it recover faster. |

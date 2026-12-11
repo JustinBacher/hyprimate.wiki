@@ -18,7 +18,7 @@ Lua table: `window`.
 |---|---|---|---|
 | `enabled` | `true` | `true`, `false` | Turns window movement, opening and closing effects on or off. |
 | `during_workspace_switch` | `false` | `true`, `false` | Shows window effects during workspace switches. When off, windows use Hyprland's normal appearance where available until the switch ends. |
-| `style` | `"liquid"` | `liquid`, `paper`, `cloth`, `swarm`, `bubble`, `smoke`, `burn`, `construction` | Chooses the window animation: `liquid` flows like water, `paper` crumples, `cloth` drapes like a curtain, `swarm` scatters into little creatures, `bubble` becomes a soap bubble, `smoke` turns to smoke, `burn` burns away like a page, and `construction` has a tiny crew build the window. Construction and Paper use their bundled packages; the former `window.open.options.construction.backend`, `window.close.options.construction.backend`, `window.movement.options.construction.backend`, `window.open.options.paper.backend`, `window.close.options.paper.backend`, and `window.options.paper.backend` keys have been removed. If a package is unavailable, denied, or faults, ordinary compositor presentation remains. |
+| `style` | `"liquid"` | `liquid`, `paper`, `cloth`, `swarm`, `bubble`, `smoke`, `burn`, `construction` | Chooses the window animation: `liquid` flows like water, `paper` crumples, `cloth` drapes like a curtain, `swarm` scatters into little creatures, `bubble` becomes a soap bubble, `smoke` turns to smoke, `burn` burns away like a page, and `construction` has a tiny crew build the window. Liquid, Paper and Construction use their bundled packages. Remove any former `backend` settings for these styles. If their package is unavailable, denied, or faults, ordinary compositor presentation remains. |
 | `movement.enabled` | `true` | `true`, `false` | Turns window movement effects on or off without changing opening or closing effects. |
 | `movement.workspace_movement` | `true` | `true`, `false` | Lets workspace slides trigger window movement effects. Turning this off does not affect ordinary movement, opening or closing. |
 | `open.enabled` | `true` | `true`, `false` | Turns the selected window opening effect on or off without affecting movement. |
@@ -49,7 +49,6 @@ Shared by moving, opening and closing: `window.options.liquid`. To change a valu
 
 | Setting | Default | Values | What it does |
 |---|---|---|---|
-| `backend` | `"package"` | `native`, `package` | **Moving:** Uses the bundled Liquid package by default for translated movement, not resize alone. Choose `native` to use built-in Liquid, which is also used when the package is unavailable.<br>**Opening:** Uses the bundled Liquid package by default for opening with the standard screen edge rule. Custom edge rules and unavailable packages use built-in Liquid; choose `native` to use it for all openings.<br>**Closing:** Uses the bundled Liquid package by default for fixed closing with the standard screen edge rule. Recentered packages, custom edge rules, and unavailable packages use built-in Liquid; choose `native` to use it for all closings. |
 | `strength` | `0.65` | 0–1.5 | **Moving:** Changes how much the window bends like liquid while moving. At zero it moves without bending.<br>**Opening:** Changes the size and bending of the liquid pop-out. Zero removes the pop-out.<br>**Closing:** Changes how much the window bends as it drains away. At zero it closes without the liquid animation. |
 | `viscosity` | `0.75` | 0–1 | **Moving:** Changes how thick and cohesive the liquid looks as the window moves. Higher values make it resist flowing more. |
 | `elasticity` | `0.5` | 0–1 | Changes how quickly the liquid window snaps back into shape. Higher values make it recover faster. |
@@ -398,21 +397,6 @@ hl.config({
         ["hyprimate"] = {
             window = {
                 options = {
-                    liquid = {
-                        backend = "package",
-                        strength = 0.65,
-                        viscosity = 0.75,
-                        elasticity = 0.5,
-                        momentum = 0.5,
-                        variation = 0.5,
-                        -- duration = 0,
-                        color = 0xff000000,
-                        default_animation_edge = "bottom",
-                        edge_bounds = "screen",
-                        emerge_drag = 0.5,
-                        side = "auto",
-                        splash = true,
-                    },
                     cloth = {
                         backend = "native",
                         strength = 0.65,
@@ -464,6 +448,20 @@ hl.config({
                     construction = {
                         -- duration = 620,
                         worker_size = 1,
+                    },
+                    liquid = {
+                        strength = 0.65,
+                        viscosity = 0.75,
+                        elasticity = 0.5,
+                        momentum = 0.5,
+                        variation = 0.5,
+                        -- duration = 0,
+                        color = 0xff000000,
+                        default_animation_edge = "bottom",
+                        edge_bounds = "screen",
+                        emerge_drag = 0.5,
+                        side = "auto",
+                        splash = true,
                     },
                     paper = {
                         -- duration = 600,
