@@ -18,7 +18,7 @@ Lua table: `window`.
 |---|---|---|---|
 | `enabled` | `true` | `true`, `false` | Turns window movement, opening and closing effects on or off. |
 | `during_workspace_switch` | `false` | `true`, `false` | Shows window effects during workspace switches. When off, windows use Hyprland's normal appearance where available until the switch ends. |
-| `style` | `"liquid"` | `liquid`, `paper`, `cloth`, `swarm`, `bubble`, `smoke`, `burn`, `construction` | Chooses the window animation: `liquid` flows like water, `paper` crumples, `cloth` drapes like a curtain, `swarm` scatters into little creatures, `bubble` becomes a soap bubble, `smoke` turns to smoke, `burn` burns away like a page, and `construction` has a tiny crew build the window. Liquid, Paper, Burn and Construction use their bundled packages. Remove any former `backend` settings for these styles. If their package is unavailable, denied, or faults, ordinary compositor presentation remains. |
+| `style` | `"liquid"` | `liquid`, `paper`, `cloth`, `swarm`, `bubble`, `smoke`, `burn`, `construction` | Chooses the window animation: `liquid` flows like water, `paper` crumples, `cloth` drapes like a curtain, `swarm` scatters into little creatures, `bubble` becomes a soap bubble, `smoke` turns to smoke, `burn` burns away like a page, and `construction` has a tiny crew build the window. Liquid, Paper, Cloth, Burn and Construction use their bundled packages. Remove any former `backend` settings for these styles. If their package is unavailable, denied, or faults, ordinary compositor presentation remains. |
 | `movement.enabled` | `true` | `true`, `false` | Turns window movement effects on or off without changing opening or closing effects. |
 | `movement.workspace_movement` | `true` | `true`, `false` | Lets workspace slides trigger window movement effects. Turning this off does not affect ordinary movement, opening or closing. |
 | `open.enabled` | `true` | `true`, `false` | Turns the selected window opening effect on or off without affecting movement. |
@@ -68,7 +68,6 @@ Shared by moving, opening and closing: `window.options.cloth`. To change a value
 
 | Setting | Default | Values | What it does |
 |---|---|---|---|
-| `backend` | `"native"` | `native`, `package` | **Moving:** Chooses whether movement uses the native cloth renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native renderer for this case only.<br>**Opening:** Chooses whether opening uses the native cloth renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native renderer for this case only.<br>**Closing:** Chooses whether closing uses the native cloth renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native renderer for this case only. |
 | `strength` | `0.65` | 0–1.5 | **Moving:** Changes how much the window bends like cloth while moving. At zero it moves without bending. |
 | `springiness` | `0` | 0–1 | **Moving:** Changes how much the curtain's top edge gathers and springs back horizontally while moving. Zero keeps the top stiff; the lower curtain remains free-flowing. |
 | `gravity` | `1` | 0–3 | **Moving:** Changes how strongly the moving cloth falls. Zero turns gravity off, and lower values let it lift more easily; opening and closing are unaffected. |
@@ -396,20 +395,6 @@ hl.config({
         ["hyprimate"] = {
             window = {
                 options = {
-                    cloth = {
-                        backend = "native",
-                        strength = 0.65,
-                        springiness = 0,
-                        gravity = 1,
-                        flutter = 0.5,
-                        shading = 0.7,
-                        shine = 0,
-                        variation = 0.5,
-                        -- duration = 1000,
-                        default_animation_edge = "bottom",
-                        edge_bounds = "screen",
-                        side = "auto",
-                    },
                     bubble = {
                         backend = "native",
                         strength = 0.65,
@@ -460,6 +445,19 @@ hl.config({
                         emerge_drag = 0.5,
                         side = "auto",
                         splash = true,
+                    },
+                    cloth = {
+                        strength = 0.65,
+                        springiness = 0,
+                        gravity = 1,
+                        flutter = 0.5,
+                        shading = 0.7,
+                        shine = 0,
+                        variation = 0.5,
+                        -- duration = 1000,
+                        default_animation_edge = "bottom",
+                        edge_bounds = "screen",
+                        side = "auto",
                     },
                     paper = {
                         -- duration = 600,
