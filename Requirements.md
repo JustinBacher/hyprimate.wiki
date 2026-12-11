@@ -1,12 +1,20 @@
 # 📦 Requirements
 
-Because Hyprimate compiles locally against your installed Hyprland headers, you need:
+Source builds require at least one supported compositor with its development dependencies. CMake detects available backends automatically; Hyprland is the only supported backend today.
 
-* **Hyprland 0.57+** (with the Lua configuration API)
-* A **C++26-capable compiler** (GCC 16+ or Clang 19+, matching Hyprland itself)
-* Standard OpenGL ES 3.0+ / EGL drivers (already required by Hyprland)
+**Common source-build requirements:**
 
-Hyprland's own packages pull in OpenGL ES, EGL, Cairo, and (except on openSUSE) Lua 5.5, so those aren't repeated below.
+* A **C++26-capable compiler** (GCC 16+ or Clang 19+)
+* CMake, Ninja, pkg-config, and development headers for `libpng` and `nlohmann-json` (3.11+)
+* The WASI SDK and Wasmtime C API SDK described below
+
+**Hyprland backend requirements:**
+
+* **Hyprland 0.57+** (with the Lua configuration API), its development headers and matching `Hyprland` executable
+* Lua 5.5 development files
+* EGL and OpenGL ES 3.0 development files and drivers
+
+Hyprland plugins must match the installed Hyprland build. Hyprland packages generally pull in OpenGL ES, EGL, Cairo, and (except on openSUSE) Lua 5.5, so those aren't repeated below.
 
 ---
 
@@ -30,7 +38,7 @@ Hyprland's own packages pull in OpenGL ES, EGL, Cairo, and (except on openSUSE) 
 Install:
 
 * **For `hyprpm`:** `git`, `cmake`, `meson`, `cpio`
-* **For building Hyprimate:** `ninja`, `pkg-config`, and development headers for `libpng`, `nlohmann-json` (3.11+), Hyprland itself, and Lua 5.5 (if Hyprland's dev package doesn't pull it in).
+* **For building Hyprimate:** the common source-build requirements and development files for a supported compositor, as listed above. For Hyprland, install its headers and executable, Lua 5.5, EGL and OpenGL ES 3.0 development files if they are not already present.
 
 ### WebAssembly Runtime Dependencies (Source Builds)
 

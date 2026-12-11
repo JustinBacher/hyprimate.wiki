@@ -1,6 +1,6 @@
 # 🚀 Getting Started
 
-Hyprimate builds against your installed version of **Hyprland 0.57+** (using the Lua config). If you're missing build dependencies on your distro, check [Requirements](Requirements) first.
+Hyprimate supports **Hyprland 0.57+** (using the Lua config). If you're missing build dependencies on your distro, check [Requirements](Requirements) first.
 
 > [!IMPORTANT]
 > Hyprland plugins must match your exact Hyprland build. Whenever Hyprland updates, run `hyprpm update` (or rebuild your Nix flake / manual build) so Hyprimate stays in sync.
@@ -56,9 +56,13 @@ wayland.windowManager.hyprland.plugins = [
 ];
 ```
 
+The `hyprimate` package remains available for existing configurations. For a deterministic Hyprland-only choice, use `hyprimate-hyprland` instead. The default package includes all packaged compositor backends for the system (currently just Hyprland), so `nix build` needs no compositor selection.
+
 ---
 
 ## Option 3: Build from Source
+
+Direct CMake builds automatically select all supported compositor backends whose development requirements are available. At least one must be available; Hyprland is the only backend today. To require Hyprland explicitly instead, add `-DHYPRIMATE_COMPOSITORS=hyprland` to the configure command.
 
 ```sh
 git clone https://github.com/JustinBacher/hyprimate && cd hyprimate
