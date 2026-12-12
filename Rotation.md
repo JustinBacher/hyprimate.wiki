@@ -16,6 +16,11 @@
 
 Workspaces pivot smoothly across your monitor like the spokes of a giant wheel—with customizable gap filling behind the turning corners and an option to keep your status bars locked in place.
 
+Rotation uses the bundled effect package. Keep your existing Rotation tuning
+and remove `workspace.options.rotation.backend` if you set it. If the package
+is missing or the scene cannot be captured safely, Hyprland handles the switch
+without a replacement Rotation effect.
+
 ---
 
 ## Quick Setup

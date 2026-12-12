@@ -254,9 +254,9 @@ Lua table: `workspace`.
 |---|---|---|---|
 | `enabled` | `false` | `true`, `false` | Turns workspace transition effects on or off independently of window animations. |
 | `style` | `"rotation"` | `rotation`, `planet_hop`, `cube`, `lava` | Chooses the workspace transition: `rotation`, `planet_hop`, `cube` or `lava`. Invalid names are rejected. |
-| `effect` | `""` | text | Selects a custom shader transition using the path to its manifest. An empty string uses the selected built-in style. |
+| `effect` | `""` | text | Selects a custom shader transition using the path to its manifest. An empty string uses the selected workspace style. Rotation uses its bundled package by default. |
 | `effect_parameters` | `"{}"` | text | Changes the selected custom transition by overriding its declared shader parameters with a JSON object. |
-| `effect_duration` | `600` | 0–60000 | Sets the custom shader transition length in milliseconds. Zero uses the selected built-in style instead. |
+| `effect_duration` | `600` | 0–60000 | Sets the custom shader transition length in milliseconds. Zero uses the selected workspace style instead. |
 
 ### Rotation
 
@@ -264,7 +264,6 @@ Lua table: `workspace.options.rotation`.
 
 | Setting | Default | Values | What it does |
 |---|---|---|---|
-| `backend` | `"native"` | `native`, `package` | Chooses whether the rotation workspace transition uses the native renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native transition. |
 | `duration` | `600` | ≥ 0 | Sets how long the workspace rotation takes in milliseconds. |
 | `curve` | `"default"` | text | Changes the pace of rotation using an animation curve name, as defined with hl.curve. Unknown names leave the previous valid curve in place, and overshoot is limited to the rotation range. |
 | `gap_fill_style` | `"still"` | `morph`, `background`, `wallpaper`, `still` | Fills the gaps during rotation: `morph` stretches the incoming wallpaper, `background` uses a solid color, `wallpaper` blends enlarged wallpaper copies, and `still` keeps the outgoing wallpaper fixed. In `still`, a different incoming wallpaper rotates in with its windows. |
@@ -588,15 +587,6 @@ hl.config({
                 effect_parameters = "{}",
                 effect_duration = 600,
                 options = {
-                    rotation = {
-                        backend = "native",
-                        duration = 600,
-                        curve = "default",
-                        gap_fill_style = "still",
-                        gap_fill_color = 0xff000000,
-                        gap_fill_blur = 0,
-                        keep_overlays_static = false,
-                    },
                     planet_hop = {
                         backend = "native",
                         window_mode = "surface",
@@ -686,6 +676,14 @@ hl.config({
                             plate_compression = 0.25,
                             submelt_visibility = 0.45,
                         },
+                    },
+                    rotation = {
+                        duration = 600,
+                        curve = "default",
+                        gap_fill_style = "still",
+                        gap_fill_color = 0xff000000,
+                        gap_fill_blur = 0,
+                        keep_overlays_static = false,
                     },
                 },
             },
