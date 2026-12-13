@@ -253,7 +253,7 @@ Lua table: `workspace`.
 |---|---|---|---|
 | `enabled` | `false` | `true`, `false` | Turns workspace transition effects on or off independently of window animations. |
 | `style` | `"rotation"` | `rotation`, `planet_hop`, `cube`, `lava` | Chooses the workspace transition: `rotation`, `planet_hop`, `cube` or `lava`. Invalid names are rejected. |
-| `effect` | `""` | text | Selects a custom shader transition using the path to its manifest. An empty string uses the selected workspace style. Rotation uses its bundled package by default. |
+| `effect` | `""` | text | Selects a custom shader transition using the path to its manifest. An empty string uses the selected workspace style. Rotation and cube use their bundled packages by default. |
 | `effect_parameters` | `"{}"` | text | Changes the selected custom transition by overriding its declared shader parameters with a JSON object. |
 | `effect_duration` | `600` | 0–60000 | Sets the custom shader transition length in milliseconds. Zero uses the selected workspace style instead. |
 
@@ -322,7 +322,6 @@ Lua table: `workspace.options.cube`.
 
 | Setting | Default | Values | What it does |
 |---|---|---|---|
-| `backend` | `"native"` | `native`, `package` | Chooses whether the cube workspace transition uses the native renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native transition. |
 | `variant` | `"solid"` | `solid`, `inside_out` | Changes where workspaces appear: `solid` uses the outside faces of a cube, while `inside_out` uses the walls of a room. |
 | `duration` | `600` | ≥ 0 | Sets how long the cube turn takes in milliseconds. Zero skips the transition. |
 | `curve` | `"default"` | text | Changes the pace of the turn using an animation curve name, as defined with hl.curve. An unknown name keeps the previous valid curve, or uses the default if none was valid. |
@@ -623,20 +622,6 @@ hl.config({
                         depth_strength = 0.018,
                         depth_source = "",
                     },
-                    cube = {
-                        backend = "native",
-                        variant = "solid",
-                        duration = 600,
-                        curve = "default",
-                        solid = {
-                            cube_tilt = 0,
-                            zoom = 0.25,
-                        },
-                        inside_out = {
-                            cube_tilt = 0,
-                            zoom = 0.45,
-                        },
-                    },
                     lava = {
                         backend = "native",
                         variant = "crust_plates",
@@ -682,6 +667,19 @@ hl.config({
                         gap_fill_color = 0xff000000,
                         gap_fill_blur = 0,
                         keep_overlays_static = false,
+                    },
+                    cube = {
+                        variant = "solid",
+                        duration = 600,
+                        curve = "default",
+                        solid = {
+                            cube_tilt = 0,
+                            zoom = 0.25,
+                        },
+                        inside_out = {
+                            cube_tilt = 0,
+                            zoom = 0.45,
+                        },
                     },
                 },
             },

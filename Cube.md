@@ -9,6 +9,8 @@
 
 The iconic 3D desktop cube, reimagined for Hyprland. Put your workspaces on the outside faces of a rotating **3D cube**, or step inside and spin around the walls of a **room** with `inside_out`.
 
+Both variants use the bundled Cube effect by default. Remove the old `workspace.options.cube.backend` setting if present; there is no native Cube fallback. If the bundle is missing or fails, Hyprland shows the ordinary workspace presentation. Custom workspace effects can still be selected independently.
+
 ---
 
 ## Quick Setup
@@ -59,7 +61,6 @@ Lua table: `workspace.options.cube`.
 
 | Setting | Default | Values | What it does |
 |---|---|---|---|
-| `backend` | `"native"` | `native`, `package` | Chooses whether the cube workspace transition uses the native renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native transition. |
 | `variant` | `"solid"` | `solid`, `inside_out` | Changes where workspaces appear: `solid` uses the outside faces of a cube, while `inside_out` uses the walls of a room. |
 | `duration` | `600` | ≥ 0 | Sets how long the cube turn takes in milliseconds. Zero skips the transition. |
 | `curve` | `"default"` | text | Changes the pace of the turn using an animation curve name, as defined with hl.curve. An unknown name keeps the previous valid curve, or uses the default if none was valid. |
