@@ -56,7 +56,6 @@ Lua table: `workspace.options.rotation`.
 
 | Setting | Default | Values | What it does |
 |---|---|---|---|
-| `backend` | `"native"` | `native`, `package` | Chooses whether the rotation workspace transition uses the native renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native transition. |
 | `duration` | `600` | ≥ 0 | Sets how long the workspace rotation takes in milliseconds. |
 | `curve` | `"default"` | text | Changes the pace of rotation using an animation curve name, as defined with hl.curve. Unknown names leave the previous valid curve in place, and overshoot is limited to the rotation range. |
 | `gap_fill_style` | `"still"` | `morph`, `background`, `wallpaper`, `still` | Fills the gaps during rotation: `morph` stretches the incoming wallpaper, `background` uses a solid color, `wallpaper` blends enlarged wallpaper copies, and `still` keeps the outgoing wallpaper fixed. In `still`, a different incoming wallpaper rotates in with its windows. |

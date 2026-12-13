@@ -64,11 +64,10 @@ When `window.movement.enabled = true`, choose how your crew transports windows v
 ## Configuration Options
 
 <!-- BEGIN GENERATED OPTIONS -->
-Shared by moving, opening and closing: `window.options.construction`. To change a value for one animation only, set it under `window.open.options.construction`, `window.close.options.construction` or `window.movement.options.construction`.
+Shared by moving, opening and closing: `window.options.construction`. To change a value for one animation only, set it under `window.open.options.construction` or `window.close.options.construction`.
 
 | Setting | Default | Values | What it does |
 |---|---|---|---|
-| `backend` | `"native"` | `native`, `package` | **Moving:** Chooses whether movement uses the native construction renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native renderer for this case only.<br>**Opening:** Chooses whether opening uses the native construction renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native renderer for this case only.<br>**Closing:** Chooses whether closing uses the native construction renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native renderer for this case only. |
 | `duration` | opening `620`, closing `850` | ≥ 0 | **Opening:** Sets how long the crew takes to build the opening window, in milliseconds.<br>**Closing:** Sets how long the crew takes to clear the closing window and let it collapse, in milliseconds. |
 | `worker_size` | `1` | 0–2 | Changes the size of the workers relative to the window's shorter side. Zero hides the people without turning off the effect. |
 

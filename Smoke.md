@@ -1,12 +1,16 @@
 # 💨 Smoke
 
-> **Window style** · Open, move, and close
+> **Window style** · Open, move, resize, and close
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/previews/smoke.webp" width="520" alt="Smoke style: windows turn into drifting smoke and re-form">
 </p>
 
 Windows condense out of swirling, turbulent smoke when they open, unravel into drifting window-colored wisps that trail behind your cursor when moved, and dissolve back into smoke as they close.
+
+Smoke uses its bundled portable effect automatically; no custom shader path is needed. If an older configuration sets `options.smoke.backend`, remove it from the shared, opening, movement and closing settings. The native renderer is retired. Existing Smoke appearance and timing settings still apply.
+
+If the bundled effect is missing or fails, or the window source cannot be used safely, Hyprland presents the ordinary window without substituting another Smoke renderer.
 
 ---
 
@@ -50,7 +54,6 @@ Shared by moving, opening and closing: `window.options.smoke`. To change a value
 
 | Setting | Default | Values | What it does |
 |---|---|---|---|
-| `backend` | `"native"` | `native`, `package` | **Moving:** Chooses whether movement uses the native smoke renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native renderer for this case only.<br>**Opening:** Chooses whether opening uses the native smoke renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native renderer for this case only.<br>**Closing:** Chooses whether closing uses the native smoke renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native renderer for this case only. |
 | `strength` | `0.85` | 0–1.5 | **Moving:** Changes how readily a moving window unravels into smoke. At zero, movement does not transform the window; opening and closing are unaffected. |
 | `turbulence` | `0.65` | 0–1 | Changes the strength of rolling folds and curling wisps in the smoke. |
 | `trail` | `0.65` | 0–1 | **Moving:** Changes how much window-colored smoke a moving window leaves behind. Zero stops new smoke from appearing in the trail; existing wisps still fade naturally. |

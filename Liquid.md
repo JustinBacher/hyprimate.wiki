@@ -53,7 +53,6 @@ Shared by moving, opening and closing: `window.options.liquid`. To change a valu
 
 | Setting | Default | Values | What it does |
 |---|---|---|---|
-| `backend` | `"native"` | `native`, `package` | **Moving:** Chooses whether movement uses the native liquid renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native renderer for this case only.<br>**Opening:** Chooses whether opening uses the native liquid renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native renderer for this case only.<br>**Closing:** Chooses whether closing uses the native liquid renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native renderer for this case only. |
 | `strength` | `0.65` | 0–1.5 | **Moving:** Changes how much the window bends like liquid while moving. At zero it moves without bending.<br>**Opening:** Changes the size and bending of the liquid pop-out. Zero removes the pop-out.<br>**Closing:** Changes how much the window bends as it drains away. At zero it closes without the liquid animation. |
 | `viscosity` | `0.75` | 0–1 | **Moving:** Changes how thick and cohesive the liquid looks as the window moves. Higher values make it resist flowing more. |
 | `elasticity` | `0.5` | 0–1 | Changes how quickly the liquid window snaps back into shape. Higher values make it recover faster. |

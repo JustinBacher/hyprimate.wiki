@@ -54,11 +54,10 @@ hl.config({
 ## Configuration Options
 
 <!-- BEGIN GENERATED OPTIONS -->
-Shared by moving, opening and closing: `window.options.burn`. To change a value for one animation only, set it under `window.open.options.burn`, `window.close.options.burn` or `window.movement.options.burn`.
+Shared by moving, opening and closing: `window.options.burn`. To change a value for one animation only, set it under `window.open.options.burn` or `window.close.options.burn`.
 
 | Setting | Default | Values | What it does |
 |---|---|---|---|
-| `backend` | `"native"` | `native`, `package` | **Moving:** Chooses whether movement uses the native burn renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native renderer for this case only.<br>**Opening:** Chooses whether opening uses the native burn renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native renderer for this case only.<br>**Closing:** Chooses whether closing uses the native burn renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native renderer for this case only. |
 | `duration` | opening `1000`, closing `1500` | ≥ 0 | **Opening:** Sets how long the opening takes to burn a hole that reveals the window, in milliseconds. Zero skips the plugin transition.<br>**Closing:** Sets how long the closing window takes to burn away, in milliseconds. Detached pieces cool separately; zero skips the plugin transition. |
 | `variation` | `0.7` | 0–1 | Changes how unevenly the fire spreads across the window. |
 | `fragment_density` | `0.55` | 0–1 | Changes how many pieces break away from the burning window or wallpaper. Zero stops the pieces. |

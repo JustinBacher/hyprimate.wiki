@@ -54,7 +54,6 @@ Shared by moving, opening and closing: `window.options.bubble`. To change a valu
 
 | Setting | Default | Values | What it does |
 |---|---|---|---|
-| `backend` | `"native"` | `native`, `package` | **Moving:** Chooses whether movement uses the native bubble renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native renderer for this case only.<br>**Opening:** Chooses whether opening uses the native bubble renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native renderer for this case only.<br>**Closing:** Chooses whether closing uses the native bubble renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native renderer for this case only. |
 | `strength` | `0.65` | 0–1.5 | **Moving:** How much the moving window's bubble film lags, ripples and overshoots. At zero the window moves without deforming. |
 | `microbubbles` | `0.5` | 0–1 | **Moving:** How often small bubbles form along the moving window, especially behind it and during acceleration. They can join the trail, sink back or pop; zero forms none. |
 | `trail` | `0.5` | 0–1 | **Moving:** How much soap film trails behind a fast-moving window before breaking apart. Zero leaves no trail. |

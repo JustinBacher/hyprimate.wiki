@@ -53,7 +53,6 @@ Shared by moving, opening and closing: `window.options.paper`. To change a value
 
 | Setting | Default | Values | What it does |
 |---|---|---|---|
-| `backend` | `"package"` | `native`, `package` | **Opening:** Chooses whether opening uses the bundled paper effect package (`package`, the default since Paper retired under its waiver on 2026-12-09) or the native paper renderer (`native`, kept as the flag-selected fallback). A missing or faulting package falls back to the native renderer for this case only.<br>**Closing:** Chooses whether closing uses the bundled paper effect package (`package`, the default since Paper retired under its waiver on 2026-12-09) or the native paper renderer (`native`, kept as the flag-selected fallback). A missing or faulting package falls back to the native renderer for this case only. |
 | `duration` | opening `600`, closing `500` | ≥ 0 | **Opening:** How long the paper ball takes to unfold into the window, in milliseconds.<br>**Closing:** How long the window takes to crumple into a paper ball and vanish, in milliseconds. |
 | `crumpliness` | `0.6` | 0–1 | How strongly the window is gathered and creased into a paper ball. |
 | `shading` | `0.7` | 0–1 | How strong the lighting and fold shadows appear on the paper. Zero leaves the folds unlit. |
@@ -65,7 +64,7 @@ Shared by moving, opening and closing: `window.options.paper`. To change a value
 | `force_direction` | `"inward"` | `inward`, `directional`, `rotational` | How the paper gathers: `inward` pulls toward the chosen origin, `directional` favors one direction, and `rotational` adds twisting. |
 | `rotation_intensity` | `0.22` | 0–1 | How much the paper twists as it is crumpled. |
 | `settling` | `0.45` | 0–1 | How quickly paper motion settles and how much folded layers resist sliding. If set, this overrides the shared `settle_damping` for this animation. |
-| `simulation_quality` | `"adaptive"` | `adaptive`, `low`, `medium`, `high` | How much detail appears in the paper folds. `adaptive` chooses the detail based on window size and current workload; higher detail can cost more performance. |
+| `simulation_quality` | `"adaptive"` | `adaptive`, `low`, `medium`, `high` | How much detail appears in the paper folds. `adaptive` uses the bundled paper package's default quality (Low) rather than choosing by window size or workload; `low`, `medium`, and `high` select that detail directly. Higher detail can cost more performance. |
 | `stiffness` | `0.75` | 0–1 | How strongly the window resists bending while moving or resizing. If set, this also supplies opening and closing stiffness unless those settings override it. |
 | `inertia` | `0.45` | 0–1 | How long bends keep moving after the window changes direction or size. Zero minimizes leftover motion; higher values make it linger longer. |
 | `settle_damping` | `0.8` | 0–1 | How quickly bends settle after the window moves or resizes. If set, this also supplies opening and closing settling unless those settings override it. |
