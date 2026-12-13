@@ -61,6 +61,7 @@ Set `workspace.options.lava.window_behavior` alongside `variant`:
 * **Timing follows Hyprland:** Lava inherits your native Hyprland `workspacesIn` animation timing (both Bézier and spring curves) rather than defining its own duration setting. All numeric options under `workspace.options.lava` range from `0` to `1` and shape the material look.
 * **Keep text legible:** Raise `detail_preservation` (up to `1`) and lower `trail_smear` if you want desktop content to stay readable throughout the melt.
 * **Privacy:** Cursor, lock screens, special workspaces (in `burn_up`), and `no_screen_share` content stay safely under Hyprland's native control.
+* **Migrating an older config:** Remove `backend`. Lava always uses its bundled effect package; if that package is missing or faults, the switch uses ordinary Hyprland presentation.
 
 ---
 
@@ -71,7 +72,6 @@ Lua table: `workspace.options.lava`.
 
 | Setting | Default | Values | What it does |
 |---|---|---|---|
-| `backend` | `"native"` | `native`, `package` | Chooses whether the lava workspace transition uses the native renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native transition. |
 | `variant` | `"crust_plates"` | `cooling_flow`, `basalt_flow`, `pahoehoe`, `crust_plates` | Chooses the lava appearance: `cooling_flow` flows and hardens, `basalt_flow` forms dark cracked rock, `pahoehoe` makes rolling folds, and `crust_plates` makes drifting plates. Only the selected variant's settings apply. |
 | `window_behavior` | `"melt_with_workspace"` | `melt_with_workspace`, `burn_up` | Changes how windows melt: `melt_with_workspace` carries them with the desktop, while `burn_up` burns away outgoing windows as the rest of the desktop melts. |
 | `viscosity` | `0.72` | 0–1 | Makes the flowing desktop look thicker and hold together more. |

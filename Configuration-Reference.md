@@ -338,7 +338,6 @@ Lua table: `workspace.options.lava`.
 
 | Setting | Default | Values | What it does |
 |---|---|---|---|
-| `backend` | `"native"` | `native`, `package` | Chooses whether the lava workspace transition uses the native renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native transition. |
 | `variant` | `"crust_plates"` | `cooling_flow`, `basalt_flow`, `pahoehoe`, `crust_plates` | Chooses the lava appearance: `cooling_flow` flows and hardens, `basalt_flow` forms dark cracked rock, `pahoehoe` makes rolling folds, and `crust_plates` makes drifting plates. Only the selected variant's settings apply. |
 | `window_behavior` | `"melt_with_workspace"` | `melt_with_workspace`, `burn_up` | Changes how windows melt: `melt_with_workspace` carries them with the desktop, while `burn_up` burns away outgoing windows as the rest of the desktop melts. |
 | `viscosity` | `0.72` | 0–1 | Makes the flowing desktop look thicker and hold together more. |
@@ -583,44 +582,6 @@ hl.config({
                 effect_parameters = "{}",
                 effect_duration = 600,
                 options = {
-                    lava = {
-                        backend = "native",
-                        variant = "crust_plates",
-                        window_behavior = "melt_with_workspace",
-                        viscosity = 0.72,
-                        cooling_rate = 0.8,
-                        crust_amount = 0.68,
-                        glow_intensity = 0.55,
-                        detail_preservation = 0.75,
-                        trail_smear = 0.35,
-                        edge_drip = 0.15,
-                        ash_amount = 0.08,
-                        cooling_flow = {
-                            leading_bulge = 0.45,
-                            trailing_stretch = 0.4,
-                            molten_turbulence = 0.3,
-                        },
-                        basalt_flow = {
-                            crust_thickness = 0.75,
-                            fissure_width = 0.28,
-                            ember_visibility = 0.12,
-                            mass_density = 0.8,
-                        },
-                        pahoehoe = {
-                            rope_strength = 0.65,
-                            fold_scale = 0.5,
-                            ripple_speed = 0.4,
-                            surface_roll = 0.55,
-                        },
-                        crust_plates = {
-                            plate_size = 0.55,
-                            plate_rigidity = 0.7,
-                            seam_glow = 0.6,
-                            plate_drift = 0.35,
-                            plate_compression = 0.25,
-                            submelt_visibility = 0.45,
-                        },
-                    },
                     rotation = {
                         duration = 600,
                         curve = "default",
@@ -677,6 +638,43 @@ hl.config({
                         inside_out = {
                             cube_tilt = 0,
                             zoom = 0.45,
+                        },
+                    },
+                    lava = {
+                        variant = "crust_plates",
+                        window_behavior = "melt_with_workspace",
+                        viscosity = 0.72,
+                        cooling_rate = 0.8,
+                        crust_amount = 0.68,
+                        glow_intensity = 0.55,
+                        detail_preservation = 0.75,
+                        trail_smear = 0.35,
+                        edge_drip = 0.15,
+                        ash_amount = 0.08,
+                        cooling_flow = {
+                            leading_bulge = 0.45,
+                            trailing_stretch = 0.4,
+                            molten_turbulence = 0.3,
+                        },
+                        basalt_flow = {
+                            crust_thickness = 0.75,
+                            fissure_width = 0.28,
+                            ember_visibility = 0.12,
+                            mass_density = 0.8,
+                        },
+                        pahoehoe = {
+                            rope_strength = 0.65,
+                            fold_scale = 0.5,
+                            ripple_speed = 0.4,
+                            surface_roll = 0.55,
+                        },
+                        crust_plates = {
+                            plate_size = 0.55,
+                            plate_rigidity = 0.7,
+                            seam_glow = 0.6,
+                            plate_drift = 0.35,
+                            plate_compression = 0.25,
+                            submelt_visibility = 0.45,
                         },
                     },
                 },
