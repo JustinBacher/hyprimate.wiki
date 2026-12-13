@@ -253,7 +253,7 @@ Lua table: `workspace`.
 |---|---|---|---|
 | `enabled` | `false` | `true`, `false` | Turns workspace transition effects on or off independently of window animations. |
 | `style` | `"rotation"` | `rotation`, `planet_hop`, `cube`, `lava` | Chooses the workspace transition: `rotation`, `planet_hop`, `cube` or `lava`. Invalid names are rejected. |
-| `effect` | `""` | text | Selects a custom shader transition using the path to its manifest. An empty string uses the selected workspace style. Rotation and cube use their bundled packages by default. |
+| `effect` | `""` | text | Selects a custom shader transition using the path to its manifest. An empty string uses the selected workspace style. Rotation, Planet Hop, and Cube use their bundled packages by default. |
 | `effect_parameters` | `"{}"` | text | Changes the selected custom transition by overriding its declared shader parameters with a JSON object. |
 | `effect_duration` | `600` | 0–60000 | Sets the custom shader transition length in milliseconds. Zero uses the selected workspace style instead. |
 
@@ -279,8 +279,7 @@ Lua table: `workspace.options.planet_hop`.
 
 | Setting | Default | Values | What it does |
 |---|---|---|---|
-| `backend` | `"native"` | `native`, `package` | Chooses whether the planet_hop workspace transition uses the native renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native transition. |
-| `window_mode` | `"surface"` | `surface`, `floating`, `fade` | Changes how windows travel: `surface` places them on the planet, `floating` lifts them above it, and `fade` fades them during the hop. |
+| `window_mode` | `"surface"` | `surface`, `floating`, `fade` | Changes how windows travel: `surface` places them on the planet, `floating` lifts them above it, and `fade` fades them during the hop. Floating windows are only supported with the `monitor`, `all`, and `solar_system` layouts. |
 | `overlay_mode` | `"fade"` | `world`, `hud`, `fade` | Changes how bars and overlays appear: `world` places them in the scene, `hud` keeps them aligned with the screen, and `fade` fades them during the hop. |
 | `planet_layout` | `"focused"` | `focused`, `monitor`, `all`, `solar_system` | Chooses which workspaces appear as planets: `focused` shows only the start and destination, `monitor` shows every workspace on this monitor, `all` shows every workspace on every monitor, and `solar_system` shows them all arranged like a solar system. |
 | `duration` | `800` | ≥ 0 | Sets the total journey time in milliseconds, even when skipping workspaces. Zero skips the animation. |
@@ -584,44 +583,6 @@ hl.config({
                 effect_parameters = "{}",
                 effect_duration = 600,
                 options = {
-                    planet_hop = {
-                        backend = "native",
-                        window_mode = "surface",
-                        overlay_mode = "fade",
-                        planet_layout = "focused",
-                        duration = 800,
-                        curve = "linear",
-                        live_boundary = 0.22,
-                        sampling_quality = 2,
-                        planet_size = 1,
-                        planet_separation = 4,
-                        solar_vertical_spread = 0.65,
-                        solar_background_scale = 0.75,
-                        planet_coverage = 0.7,
-                        indirect_brightness = 0.18,
-                        elevation = 0.2,
-                        fade = 0.2,
-                        rotation_enabled = true,
-                        rotation_limit = 0.35,
-                        stars_enabled = true,
-                        star_density = 0.5,
-                        star_parallax = 1,
-                        atmosphere_enabled = true,
-                        atmosphere_intensity = 0.3,
-                        atmosphere_thickness = 0.035,
-                        lighting_enabled = true,
-                        light_direction_x = -0.6,
-                        light_direction_y = -0.3,
-                        light_direction_z = 1,
-                        night_brightness = 0.45,
-                        clouds_enabled = true,
-                        cloud_coverage = 0.45,
-                        cloud_opacity = 0.18,
-                        cloud_speed = 0.025,
-                        depth_enabled = true,
-                        depth_strength = 0.018,
-                        depth_source = "",
-                    },
                     lava = {
                         backend = "native",
                         variant = "crust_plates",
@@ -667,6 +628,43 @@ hl.config({
                         gap_fill_color = 0xff000000,
                         gap_fill_blur = 0,
                         keep_overlays_static = false,
+                    },
+                    planet_hop = {
+                        window_mode = "surface",
+                        overlay_mode = "fade",
+                        planet_layout = "focused",
+                        duration = 800,
+                        curve = "linear",
+                        live_boundary = 0.22,
+                        sampling_quality = 2,
+                        planet_size = 1,
+                        planet_separation = 4,
+                        solar_vertical_spread = 0.65,
+                        solar_background_scale = 0.75,
+                        planet_coverage = 0.7,
+                        indirect_brightness = 0.18,
+                        elevation = 0.2,
+                        fade = 0.2,
+                        rotation_enabled = true,
+                        rotation_limit = 0.35,
+                        stars_enabled = true,
+                        star_density = 0.5,
+                        star_parallax = 1,
+                        atmosphere_enabled = true,
+                        atmosphere_intensity = 0.3,
+                        atmosphere_thickness = 0.035,
+                        lighting_enabled = true,
+                        light_direction_x = -0.6,
+                        light_direction_y = -0.3,
+                        light_direction_z = 1,
+                        night_brightness = 0.45,
+                        clouds_enabled = true,
+                        cloud_coverage = 0.45,
+                        cloud_opacity = 0.18,
+                        cloud_speed = 0.025,
+                        depth_enabled = true,
+                        depth_strength = 0.018,
+                        depth_source = "",
                     },
                     cube = {
                         variant = "solid",

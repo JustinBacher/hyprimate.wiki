@@ -62,7 +62,7 @@ Inactive worlds use lightweight GPU thumbnails rendered progressively so real wo
 * **Floating windows & HUD bars:** Try `window_mode = "floating"` with `elevation` to hover windows above the planet surface, and `overlay_mode = "hud"` to keep Waybar/panels screen-aligned instead of fading or curving onto the planet.
 * **Custom spring or Bézier curves:** `curve` accepts any `hl.curve` name (use `spring:name` to force a native spring) or a private spring declared via `hl.plugin.planet_hop.curve(...)`. Planet Hop fits the spring's rising response cleanly to your `duration` so the camera lands without bouncing past the destination.
 * **Custom planetary terrain (`depth_source`):** Supply a path to a grayscale PNG (up to 4096×4096, 16 MiB) for real raised/recessed elevation on your planets—otherwise Hyprimate generates subtle procedural relief.
-* **Performance knob:** Set `sampling_quality = 0` or `1` to reduce mesh tessellation and sampling cost without turning off stars, clouds, lighting, or atmosphere. Each environmental effect can also be toggled individually.
+* **Performance knob:** Set `sampling_quality = 0` or `1` to reduce surface detail and sampling cost without turning off stars, clouds, lighting, or atmosphere. Each environmental effect can also be toggled individually.
 * **Privacy & interruptions:** Reversing mid-flight preserves momentum smoothly, and jumping to a third workspace queues the next leg. Locked sessions and `no_screen_share` content stay under Hyprland's native control.
 * **Migrating an older config:** Convert second-based durations to milliseconds (`0.8` → `800`), replace old `linear`/`dynamic` `planet_layout` values with `focused`, and remove `backend`, `skip_duration_mode`, `distance_scale`, `max_duration`, and `adaptive_boundary`.
 
@@ -75,8 +75,7 @@ Lua table: `workspace.options.planet_hop`.
 
 | Setting | Default | Values | What it does |
 |---|---|---|---|
-| `backend` | `"native"` | `native`, `package` | Chooses whether the planet_hop workspace transition uses the native renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native transition. |
-| `window_mode` | `"surface"` | `surface`, `floating`, `fade` | Changes how windows travel: `surface` places them on the planet, `floating` lifts them above it, and `fade` fades them during the hop. |
+| `window_mode` | `"surface"` | `surface`, `floating`, `fade` | Changes how windows travel: `surface` places them on the planet, `floating` lifts them above it, and `fade` fades them during the hop. Floating windows are only supported with the `monitor`, `all`, and `solar_system` layouts. |
 | `overlay_mode` | `"fade"` | `world`, `hud`, `fade` | Changes how bars and overlays appear: `world` places them in the scene, `hud` keeps them aligned with the screen, and `fade` fades them during the hop. |
 | `planet_layout` | `"focused"` | `focused`, `monitor`, `all`, `solar_system` | Chooses which workspaces appear as planets: `focused` shows only the start and destination, `monitor` shows every workspace on this monitor, `all` shows every workspace on every monitor, and `solar_system` shows them all arranged like a solar system. |
 | `duration` | `800` | ≥ 0 | Sets the total journey time in milliseconds, even when skipping workspaces. Zero skips the animation. |
