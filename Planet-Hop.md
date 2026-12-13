@@ -64,7 +64,7 @@ Inactive worlds use lightweight GPU thumbnails rendered progressively so real wo
 * **Custom planetary terrain (`depth_source`):** Supply a path to a grayscale PNG (up to 4096×4096, 16 MiB) for real raised/recessed elevation on your planets—otherwise Hyprimate generates subtle procedural relief.
 * **Performance knob:** Set `sampling_quality = 0` or `1` to reduce mesh tessellation and sampling cost without turning off stars, clouds, lighting, or atmosphere. Each environmental effect can also be toggled individually.
 * **Privacy & interruptions:** Reversing mid-flight preserves momentum smoothly, and jumping to a third workspace queues the next leg. Locked sessions and `no_screen_share` content stay under Hyprland's native control.
-* **Migrating an older config:** Convert second-based durations to milliseconds (`0.8` → `800`), replace old `linear`/`dynamic` `planet_layout` values with `focused`, and remove `skip_duration_mode`, `distance_scale`, `max_duration`, and `adaptive_boundary`.
+* **Migrating an older config:** Convert second-based durations to milliseconds (`0.8` → `800`), replace old `linear`/`dynamic` `planet_layout` values with `focused`, and remove `backend`, `skip_duration_mode`, `distance_scale`, `max_duration`, and `adaptive_boundary`.
 
 ---
 
