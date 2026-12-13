@@ -8,6 +8,10 @@
 
 Windows wear a shimmering, iridescent soap film—inflating out of a lively foam of tiny bubbles when opened, morphing into glossy translucent bubbles with trailing microbubbles as you drag them, and thinning into strands and droplets before popping when closed.[^screen-capture]
 
+Bubble uses its bundled portable effect automatically. During a quick interrupted Close, the film transitions to compositor-owned blur when that window already admits blur; otherwise it fades without a backdrop. The film, rupture and particles remain animated.
+
+This intentionally avoids retaining an old refracted scene across Close. Safely restoring that exact refraction would need Hyprland scene-validation and capture-exclusion support; Hyprimate’s receipt contract alone cannot supply those host guarantees. This is a documented stock behavior, not an unfinished native-to-package cutover.
+
 ---
 
 ## Quick Setup
