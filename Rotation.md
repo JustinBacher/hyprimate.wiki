@@ -3,9 +3,16 @@
 > [!TIP]
 > Workspace transitions are off by default—enable them with `workspace = { enabled = true, style = "rotation" }`.
 
+<!-- BEGIN GENERATED PERFORMANCE -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/previews/rotation.webp" width="520" alt="Rotation transition: workspaces turn like a wheel">
+  <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/previews/rotation.webp" width="420" height="236" alt="Rotation animation preview">&nbsp;&nbsp;<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/rotation-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/rotation-light.svg">
+  <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/rotation-light.svg" width="360" height="236" alt="Rotation performance profile at 1080p 60 Hz: CPU +7% frame budget (&lt;1 MB RAM), GPU +4% frame budget (+87 MB VRAM). At 4K: CPU +22%, GPU +18% (+348 MB VRAM). Conditions: Resolution-sensitive, Quality-sensitive, Capture pass.">
+</picture>
 </p>
+<p align="center"><sub>Avg. percent increase over base compositor. Only takes effect during animations. · <a href="Performance-Methodology">Methodology</a></sub></p>
+<!-- END GENERATED PERFORMANCE -->
 
 Workspaces pivot smoothly across your monitor like the spokes of a giant wheel—with customizable gap filling behind the turning corners and an option to keep your status bars locked in place.
 

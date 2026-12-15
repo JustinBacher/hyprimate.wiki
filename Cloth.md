@@ -2,9 +2,16 @@
 
 > **Window style** · Open, move, and close
 
+<!-- BEGIN GENERATED PERFORMANCE -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/previews/cloth.webp" width="520" alt="Cloth style: windows drape and ripple like a curtain">
+  <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/previews/cloth.webp" width="420" height="236" alt="Cloth animation preview">&nbsp;&nbsp;<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/cloth-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/cloth-light.svg">
+  <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/cloth-light.svg" width="360" height="236" alt="Cloth performance profile at 1080p 60 Hz: CPU +5% frame budget (+10 MB RAM), GPU +3% frame budget (+50 MB VRAM). Conditions: Worker-threaded.">
+</picture>
 </p>
+<p align="center"><sub>Avg. percent increase over base compositor. Only takes effect during animations. · <a href="Performance-Methodology">Methodology</a></sub></p>
+<!-- END GENERATED PERFORMANCE -->
 
 Windows hang from their top edge like soft fabric—unfurling into place when opened, draping and rippling through gusts as you drag them, and sweeping cleanly off the screen when closed.
 

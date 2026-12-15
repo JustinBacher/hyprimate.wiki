@@ -3,9 +3,16 @@
 > [!TIP]
 > Workspace transitions are off by default—enable them with `workspace = { enabled = true, style = "cube" }`.
 
+<!-- BEGIN GENERATED PERFORMANCE -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/previews/cube.webp" width="520" alt="Cube transition: workspaces turn on a 3D cube, then inside a room">
+  <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/previews/cube.webp" width="420" height="236" alt="Cube animation preview">&nbsp;&nbsp;<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/cube-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/cube-light.svg">
+  <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/cube-light.svg" width="360" height="236" alt="Cube performance profile at 1080p 60 Hz: CPU +1% frame budget (&lt;1 MB RAM), GPU &lt;1% frame budget (+32 MB VRAM). At 4K: CPU +4%, GPU +3% (+127 MB VRAM). Conditions: Resolution-sensitive, Capture pass.">
+</picture>
 </p>
+<p align="center"><sub>Avg. percent increase over base compositor. Only takes effect during animations. · <a href="Performance-Methodology">Methodology</a></sub></p>
+<!-- END GENERATED PERFORMANCE -->
 
 The iconic 3D desktop cube, reimagined for Hyprland. Put your workspaces on the outside faces of a rotating **3D cube**, or step inside and spin around the walls of a **room** with `inside_out`.
 

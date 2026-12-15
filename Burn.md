@@ -3,6 +3,17 @@
 > [!NOTE]
 > **Work in progress** — Burn is actively being developed; its visuals and settings may change. *Preview coming soon.*
 
+<!-- BEGIN GENERATED PERFORMANCE -->
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/burn-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/burn-light.svg">
+  <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/burn-light.svg" width="360" height="236" alt="Burn performance profile at 1080p 60 Hz: CPU +4% frame budget (+10 MB RAM), GPU +1% frame budget (+70 MB VRAM). At 4K: CPU +9%, GPU +4% (+173 MB VRAM). Conditions: Resolution-sensitive, Quality-sensitive, Window-size-sensitive.">
+</picture>
+</p>
+<p align="center"><sub>Avg. percent increase over base compositor. Only takes effect during animations. · <a href="Performance-Methodology">Methodology</a></sub></p>
+<!-- END GENERATED PERFORMANCE -->
+
 Windows burn into view through a scorching opening in your wallpaper, leave a smoldering trail of singed, peeling paper behind them as you drag them across the desktop (which cools and heals itself without touching your wallpaper file), and ignite, curl, and crumble into glowing embers and falling ash when closed.
 
 ---

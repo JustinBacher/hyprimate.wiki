@@ -3,9 +3,16 @@
 > [!NOTE]
 > **Work in progress** — Planet Hop is actively being developed; its visuals and settings may change.
 
+<!-- BEGIN GENERATED PERFORMANCE -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/previews/planet-hop.webp" width="520" alt="Planet Hop transition: the camera flies between workspaces shown as planets">
+  <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/previews/planet-hop.webp" width="420" height="236" alt="Planet Hop animation preview">&nbsp;&nbsp;<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/planet-hop-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/planet-hop-light.svg">
+  <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/planet-hop-light.svg" width="360" height="236" alt="Planet Hop performance profile at 1080p 60 Hz: CPU +6% frame budget (&lt;1 MB RAM), GPU +3% frame budget (+119 MB VRAM). At 4K: CPU +14%, GPU +10% (+475 MB VRAM). Conditions: Resolution-sensitive, Quality-sensitive, Capture pass.">
+</picture>
 </p>
+<p align="center"><sub>Avg. percent increase over base compositor. Only takes effect during animations. · <a href="Performance-Methodology">Methodology</a></sub></p>
+<!-- END GENERATED PERFORMANCE -->
 
 Every workspace wraps onto its own 3D planet—complete with drifting clouds, atmospheric glow, directional lighting, surface relief, and a starfield—and switching workspaces flies the camera from world to world before flattening seamlessly back into your desktop.
 

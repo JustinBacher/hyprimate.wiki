@@ -2,9 +2,16 @@
 
 > **Window style** · Open, move, and close
 
+<!-- BEGIN GENERATED PERFORMANCE -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/previews/swarm.webp" width="520" alt="Swarm style: windows break into a swarm of creatures and reassemble">
+  <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/previews/swarm.webp" width="420" height="236" alt="Swarm animation preview">&nbsp;&nbsp;<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/swarm-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/swarm-light.svg">
+  <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/swarm-light.svg" width="360" height="236" alt="Swarm performance profile at 1080p 60 Hz: CPU +15% frame budget (+4 MB RAM), GPU +3% frame budget (+95 MB VRAM). At 4K: CPU +22%, GPU +4% (+338 MB VRAM). Conditions: Resolution-sensitive, Quality-sensitive.">
+</picture>
 </p>
+<p align="center"><sub>Avg. percent increase over base compositor. Only takes effect during animations. · <a href="Performance-Methodology">Methodology</a></sub></p>
+<!-- END GENERATED PERFORMANCE -->
 
 Hundreds of tiny creatures carry your window onto the screen piece by piece, break formation and scatter to follow you while dragging, and scurry off with the fragments when you close it.
 

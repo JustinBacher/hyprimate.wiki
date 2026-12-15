@@ -3,9 +3,16 @@
 > [!NOTE]
 > **Default window style** · Open, move, and close
 
+<!-- BEGIN GENERATED PERFORMANCE -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/previews/liquid.webp" width="520" alt="Liquid style: windows flow and stretch as they open, move and close">
+  <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/previews/liquid.webp" width="420" height="236" alt="Liquid animation preview">&nbsp;&nbsp;<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/liquid-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/liquid-light.svg">
+  <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/liquid-light.svg" width="360" height="236" alt="Liquid performance profile at 1080p 60 Hz: CPU +4% frame budget (+2 MB RAM), GPU +1% frame budget (+6 MB VRAM). Conditions: Window-size-sensitive.">
+</picture>
 </p>
+<p align="center"><sub>Avg. percent increase over base compositor. Only takes effect during animations. · <a href="Performance-Methodology">Methodology</a></sub></p>
+<!-- END GENERATED PERFORMANCE -->
 
 Windows feel fluid, elastic, and alive—stretching and bending as you drag them across the desktop, popping out from a screen edge when they open, and draining back into an edge with a small splash when they close.
 

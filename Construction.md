@@ -3,9 +3,16 @@
 > [!NOTE]
 > **Experimental window style** · Open, move, resize, and close
 
+<!-- BEGIN GENERATED PERFORMANCE -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/previews/construction.webp" width="520" alt="Construction style: a tiny crew builds, moves and clears away windows">
+  <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/previews/construction.webp" width="420" height="236" alt="Construction animation preview">&nbsp;&nbsp;<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/construction-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/construction-light.svg">
+  <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/construction-light.svg" width="360" height="236" alt="Construction performance profile at 1080p 60 Hz: CPU +4% frame budget (+11 MB RAM), GPU +2% frame budget (+52 MB VRAM).">
+</picture>
 </p>
+<p align="center"><sub>Avg. percent increase over base compositor. Only takes effect during animations. · <a href="Performance-Methodology">Methodology</a></sub></p>
+<!-- END GENERATED PERFORMANCE -->
 
 A miniature construction crew swarms onto your screen to assemble opening windows bay by bay, hauls or cranes them across the desktop (and stretches their edges when you resize!), and clears the site before collapsing them when you close them.
 

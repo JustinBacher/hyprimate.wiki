@@ -2,9 +2,16 @@
 
 > **Window style** · Open, move, resize, and close
 
+<!-- BEGIN GENERATED PERFORMANCE -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/previews/smoke.webp" width="520" alt="Smoke style: windows turn into drifting smoke and re-form">
+  <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/previews/smoke.webp" width="420" height="236" alt="Smoke animation preview">&nbsp;&nbsp;<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/smoke-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/smoke-light.svg">
+  <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/smoke-light.svg" width="360" height="236" alt="Smoke performance profile at 1080p 60 Hz: CPU +8% frame budget (+7 MB RAM), GPU +5% frame budget (+79 MB VRAM). At 4K: CPU +17%, GPU +11% (+284 MB VRAM). Conditions: Resolution-sensitive, Quality-sensitive, Window-size-sensitive.">
+</picture>
 </p>
+<p align="center"><sub>Avg. percent increase over base compositor. Only takes effect during animations. · <a href="Performance-Methodology">Methodology</a></sub></p>
+<!-- END GENERATED PERFORMANCE -->
 
 Windows condense out of swirling, turbulent smoke when they open, unravel into drifting window-colored wisps that trail behind your cursor when moved, and dissolve back into smoke as they close.
 

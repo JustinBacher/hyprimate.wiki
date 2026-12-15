@@ -3,6 +3,17 @@
 > [!NOTE]
 > **Work in progress** — Lava is actively being developed; its visuals and settings may change. *Preview coming soon.*
 
+<!-- BEGIN GENERATED PERFORMANCE -->
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/lava-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/lava-light.svg">
+  <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/lava-light.svg" width="360" height="236" alt="Lava performance profile at 1080p 60 Hz: CPU +6% frame budget (&lt;1 MB RAM), GPU +5% frame budget (+32 MB VRAM). At 4K: CPU +20%, GPU +19% (+127 MB VRAM). Conditions: Resolution-sensitive, Quality-sensitive, Capture pass.">
+</picture>
+</p>
+<p align="center"><sub>Avg. percent increase over base compositor. Only takes effect during animations. · <a href="Performance-Methodology">Methodology</a></sub></p>
+<!-- END GENERATED PERFORMANCE -->
+
 Your entire desktop superheats and buckles into a flowing slab of molten rock—streaming right on a forward switch and left on a backward switch—before cooling and hardening seamlessly into the destination workspace.
 
 ---

@@ -4,6 +4,7 @@
 * [Getting Started](Getting-Started)
 * [Requirements](Requirements)
 * [Troubleshooting](Troubleshooting)
+* [Performance Methodology](Performance-Methodology)
 
 ---
 

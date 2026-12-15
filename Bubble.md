@@ -2,9 +2,16 @@
 
 > **Window style** · Open, move, and close
 
+<!-- BEGIN GENERATED PERFORMANCE -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/previews/bubble.webp" width="520" alt="Bubble style: a window forms out of small bubbles and later bursts">
+  <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/previews/bubble.webp" width="420" height="236" alt="Bubble animation preview">&nbsp;&nbsp;<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/bubble-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/bubble-light.svg">
+  <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/bubble-light.svg" width="360" height="236" alt="Bubble performance profile at 1080p 60 Hz: CPU +12% frame budget (+7 MB RAM), GPU +5% frame budget (+62 MB VRAM). At 4K: CPU +23%, GPU +17% (+172 MB VRAM). Conditions: Resolution-sensitive, Quality-sensitive, Window-size-sensitive.">
+</picture>
 </p>
+<p align="center"><sub>Avg. percent increase over base compositor. Only takes effect during animations. · <a href="Performance-Methodology">Methodology</a></sub></p>
+<!-- END GENERATED PERFORMANCE -->
 
 Windows wear a shimmering, iridescent soap film—inflating out of a lively foam of tiny bubbles when opened, morphing into glossy translucent bubbles with trailing microbubbles as you drag them, and thinning into strands and droplets before popping when closed.[^screen-capture]
 

@@ -2,9 +2,16 @@
 
 > **Window style** · Open, move, resize, and close
 
+<!-- BEGIN GENERATED PERFORMANCE -->
 <p align="center">
-  <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/previews/paper.webp" width="520" alt="Paper style: a window unfolds as it opens and crumples into a ball as it closes">
+  <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/previews/paper.webp" width="420" height="236" alt="Paper animation preview">&nbsp;&nbsp;<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/paper-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/paper-light.svg">
+  <img src="https://raw.githubusercontent.com/JustinBacher/hyprimate/main/docs/media/perf/paper-light.svg" width="360" height="236" alt="Paper performance profile at 1080p 60 Hz: CPU +5% frame budget (+3 MB RAM), GPU +2% frame budget (+14 MB VRAM). At 4K: CPU +11%, GPU +10% (+42 MB VRAM). Conditions: Resolution-sensitive, Quality-sensitive, Worker-threaded.">
+</picture>
 </p>
+<p align="center"><sub>Avg. percent increase over base compositor. Only takes effect during animations. · <a href="Performance-Methodology">Methodology</a></sub></p>
+<!-- END GENERATED PERFORMANCE -->
 
 Windows unfold out of a creased paper ball when they open, crumple back up when you close them, buckle and curl as you resize them, and either **flutter** through the air or **glide** along the desktop when you drag them.
 
