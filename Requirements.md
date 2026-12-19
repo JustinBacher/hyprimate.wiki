@@ -43,4 +43,37 @@ See [WASM Effects](WASM-Effects) for exact setup details.
 
 ---
 
+## Portable GLES 2.0 Runtime Compatibility
+
+Hyprland 0.57+ requires **OpenGL ES 3.0+**, so running Hyprimate as a Hyprland plugin always uses the GLES 3.0+ path. The optional GLES 2.0 compatibility backend applies to the **compositor-independent shader and compute runtime** when an embedding host supplies a live OpenGL ES 2.0 context.
+
+### Hardware & Precision Floor
+
+* **`GL_FRAGMENT_PRECISION_HIGH` (required for admission):** The GLES 2.0 runtime requires fragment `highp float` support (`GL_FRAGMENT_PRECISION_HIGH`). Fragment-`mediump`-only GPUs (such as Mali-400 or VideoCore IV) are cleanly declined at admission time so the caller falls back to ordinary presentation without GL errors.
+* **`highp` range/precision gate (for 32-bit `uint` emulation & packed compute):** Stages that use emulated 32-bit `uint` arithmetic or packed `uint32` compute fields additionally require queried `highp` float precision of at least 23 bits (`range >= [16, 32]`) and `highp` int range `>= [31, 30]`. Ordinary raster effects (for example, `fade`) only require `GL_FRAGMENT_PRECISION_HIGH`.
+
+### Optional Sidecar Build & Install Flags
+
+GLES 2.0 shader translation lives in the optional `libhyprimate-gles2-compat.so` sidecar so `hyprimate.so` carries zero `glslang` or `SPIRV-Cross` symbols. **GLES 3.0+ paths never load `libhyprimate-gles2-compat.so`.**
+
+* Pass `-DHYPRIMATE_INSTALL_GLES2_COMPAT=ON` at configure time to install `libhyprimate-gles2-compat.so` alongside the library (and `-DHYPRIMATE_BUILD_GLES2_COMPILER=ON` if an existing build tree cached it `OFF`).
+
+### Supported GLES 2.0 Subset & Known Boundaries
+
+**Supported on GLES 2.0:**
+* Ordered multi-pass raster pipelines (including persistent/ping-pong `initialize`, `update`, and `render` phases)
+* Native (`GL_EXT_draw_buffers`) and automatically split multi-render-target (MRT) passes
+* Immutable R8 3D volume textures lowered to 2D tile atlases
+* Static `gl_VertexID` meshes and `GL_DEPTH_COMPONENT16` depth testing (single-pass and shared multi-pass)
+* Byte-exact packed `uint32` GPU compute (`RGBA8` packing) and raster `Program::bind_field` sampling (`texelFetch` / `hc_read_*`)
+
+**Explicitly excluded on GLES 2.0 (declined cleanly):**
+* Floating-point compute fields
+* Dynamic VBOs / UBOs, indexed/instanced meshes
+* WASM-driven effects (`wasm-*`)
+* Environment and workspace capture
+* Transform feedback
+
+---
+
 Ready to install? Head to [Getting Started](Getting-Started).
