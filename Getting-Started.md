@@ -67,7 +67,7 @@ Direct CMake builds automatically select all supported compositor backends whose
 ```sh
 git clone https://github.com/JustinBacher/hyprimate && cd hyprimate
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DBUILD_TESTING=OFF
-cmake --build build --target hyprimate
+cmake --build build --target hyprimate-distribution
 hyprctl plugin load "$PWD/build/hyprimate.so"
 ```
 

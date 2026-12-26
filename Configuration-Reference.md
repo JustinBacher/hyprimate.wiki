@@ -169,7 +169,7 @@ Shared by moving, opening and closing: `window.options.smoke`. To change a value
 |---|---|---|---|
 | `strength` | `0.85` | 0–1.5 | **Moving:** Changes how readily a moving window unravels into smoke. At zero, movement does not transform the window; opening and closing are unaffected. |
 | `turbulence` | `0.65` | 0–1 | Changes the strength of rolling folds and curling wisps in the smoke. |
-| `trail` | `0.65` | 0–1 | **Moving:** Changes how much window-colored smoke a moving window leaves behind. Zero stops new smoke from appearing in the trail; existing wisps still fade naturally. |
+| `trail.amount` | `0.65` | 0–1 | **Moving:** Changes how much window-colored smoke a moving window leaves behind. Zero stops new smoke from appearing in the trail; existing wisps still fade naturally. |
 | `duration` | opening `1400`, closing `1600` | ≥ 0 | **Opening:** Sets how long smoke takes to gather and form the opening window, in milliseconds.<br>**Closing:** Sets how long the closing window takes to gather into smoke and leave, in milliseconds. Trailing wisps can fade briefly afterward. |
 | `direction` | opening `"inside"`, closing `"bottom"` | `inside`, `top`, `bottom`, `left`, `right` | **Opening:** Chooses where opening smoke comes from: `inside` starts at a random point inside the window, while an edge streams smoke from that screen edge. An edge the window does not face uses liquid's `default_animation_edge` choice instead.<br>**Closing:** Chooses where closing smoke goes: `inside` gathers it at a random point in the window; an edge draws it toward that screen edge. An edge the window does not face uses liquid's `default_animation_edge` choice instead. |
 | `color` | `0x00000000` | `0xAARRGGBB` | Tints the smoke body and wisps while retaining some window color. The color's alpha controls tint strength rather than smoke opacity; zero alpha uses the window's colors. |
@@ -180,10 +180,10 @@ Shared by moving, opening and closing: `window.options.smoke`. To change a value
 
 | Setting | Default | Values | What it does |
 |---|---|---|---|
-| `drag_follow` | `0` | 0–1 | Changes how closely the main smoke body follows the pointer while dragging. At zero it lags and coasts; at 1 it follows exactly, while the loose tail remains unaffected. |
-| `trail_length` | `0` | 0–2400 | Limits how far the smoke trail can extend beyond the main body, in pixels. Zero chooses the distance automatically. |
-| `trail_lifetime` | `0` | 0–4000 | Sets how long trail smoke lasts, in milliseconds. Zero chooses a lifetime based on the trail amount; positive values below 100 milliseconds are treated as 100. |
-| `trail_thickness` | `1` | 0.25–2.5 | Changes the width of the smoke trail without changing the main smoke body. |
+| `drag_follow` | `0` | 0–1 | Changes how closely the main smoke body follows the dragged window. At zero it lags and coasts; at 1 it stays centred on the window regardless of where you grab it. The loose tail keeps its inertia. |
+| `trail.length` | `0` | 0–2400 | Limits how far the smoke trail can extend beyond the main body, in pixels. Zero chooses the distance automatically. |
+| `trail.lifetime` | `0` | 0–4000 | Sets how long trail smoke lasts, in milliseconds. Zero chooses a lifetime based on the trail amount; positive values below 100 milliseconds are treated as 100. |
+| `trail.thickness` | `1` | 0.25–2.5 | Changes the width of the smoke trail without changing the main smoke body. |
 | `reform` | `0.48` | 0.15–1.5 | Changes how long moving smoke takes to condense back into the window after movement stops, in seconds. |
 | `settle_speed` | `1` | 0.1–2 | Changes how quickly the smoke body expands and reforms after moving or resizing stops. Higher values reform faster; opening and closing times stay the same. |
 | `mass` | `0.45` | 0.15–1 | Changes the moving smoke body's size relative to the window. Smaller values make it contract into a denser mass that expands again when movement stops. |
@@ -482,7 +482,9 @@ hl.config({
                     smoke = {
                         strength = 0.85,
                         turbulence = 0.65,
-                        trail = 0.65,
+                        trail = {
+                            amount = 0.65,
+                        },
                         -- duration = 1400,
                         -- direction = "inside",
                         color = 0x00000000,
@@ -562,9 +564,11 @@ hl.config({
                         },
                         smoke = {
                             drag_follow = 0,
-                            trail_length = 0,
-                            trail_lifetime = 0,
-                            trail_thickness = 1,
+                            trail = {
+                                length = 0,
+                                lifetime = 0,
+                                thickness = 1,
+                            },
                             reform = 0.48,
                             settle_speed = 1,
                             mass = 0.45,
