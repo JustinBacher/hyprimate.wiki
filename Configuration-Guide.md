@@ -43,9 +43,11 @@ Everything falls into three top-level tables:
 
 ### Window Animations (`window.style`)
 
+No style is selected by default, so windows keep Hyprland's own animations until you choose one.
+
 | Style | Value | Highlights |
 | --- | --- | --- |
-| [**Liquid**](Liquid) *(default)* | `"liquid"` | Viscous dragging, edge pop-outs, and draining splashes |
+| [**Liquid**](Liquid) | `"liquid"` | Viscous dragging, edge pop-outs, and draining splashes |
 | [**Cloth**](Cloth) | `"cloth"` | Curtain drape, wind flutter, shading, and specular sheen |
 | [**Paper**](Paper) | `"paper"` | Unfolding opens, crumpled ball closes, flutter or glide movement |
 | [**Swarm**](Swarm) | `"swarm"` | Spiders, cats, birds, or custom sprite sheets carrying windows |

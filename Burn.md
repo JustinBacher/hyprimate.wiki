@@ -70,6 +70,15 @@ Shared by moving, opening and closing: `window.options.burn`. To change a value 
 | Setting | Default | Values | What it does |
 |---|---|---|---|
 | `duration` | opening `1000`, closing `1500` | ≥ 0 | **Opening:** Sets how long the opening takes to burn a hole that reveals the window, in milliseconds. Zero skips the plugin transition.<br>**Closing:** Sets how long the closing window takes to burn away, in milliseconds. Detached pieces cool separately; zero skips the plugin transition. |
+| `version` | `1` | 1–2 | Selects the Burn effect: 1 is the original, and 2 is the newer version, which simulates the fire, torn paper and debris on the GPU. |
+| `fire.color` | `0x00000000` | `0xAARRGGBB` | Tints Burn flames, embers and the wallpaper trail. Use #0088ff for blue. Alpha controls tint strength; zero keeps the original orange fire. |
+| `fire.distance` | `0` | 0–4000 | Sets how far behind a moving window its fire lasts, in pixels. The char and embers end with it. Zero lets the fire burn out by itself. Burn version 2 only. |
+| `fire.size` | `1` | 0–3 | Changes how high the flames plume and how many embers they throw. Zero removes both. Burn version 2 only. |
+| `fire.lifetime` | `0` | 0–5 | Sets the burn duration in seconds for the paper edge left by a move or resize. Zero uses automatic timing. Fire distance still limits the visible trail. Burn version 2 only. |
+| `finish` | `"ember"` | `ember`, `scorch`, `erradicate` | Sets how the wallpaper is left after the window burns: ember leaves char and cracks, scorch preserves the print, and erradicate leaves literal black holes. |
+| `char.color` | `0x00000000` | `0xAARRGGBB` | Tints the burnt, charred surface the fire leaves. Alpha controls tint strength; zero keeps the original brown and gray. Burn version 2 only. |
+| `char.opacity` | `1` | 0–1 | Changes how solid the burnt, charred surface looks. Zero hides it and leaves only the flames, embers and flying pieces. Burn version 2 only. |
+| `char.lifetime` | `0` | 0–5 | Sets how long the char stays visible after the burning ends, including its fade, in seconds. Zero keeps the automatic timing. Burn version 2 only. |
 | `variation` | `0.7` | 0–1 | Changes how unevenly the fire spreads across the window. |
 | `fragment_density` | `0.55` | 0–1 | Changes how many pieces break away from the burning window or wallpaper. Zero stops the pieces. |
 | `ember_density` | `0.65` | 0–1 | Changes how many glowing embers appear. Zero turns them off. |

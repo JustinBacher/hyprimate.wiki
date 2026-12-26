@@ -17,7 +17,7 @@
 
 ### 🪟 Window Animations
 
-* [💧 Liquid](Liquid) *(default)*
+* [💧 Liquid](Liquid)
 * [🧵 Cloth](Cloth)
 * [📄 Paper](Paper)
 * [🕷️ Swarm](Swarm)

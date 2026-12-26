@@ -8,7 +8,7 @@ Complete, auto-generated catalog of every setting registered by Hyprimate, along
 <!-- BEGIN GENERATED CONFIGURATION -->
 ## Reference
 
-**Jump to:** [Window animations](#window-animations) | [Custom shader effects](#custom-shader-effects) | [Liquid](#liquid) | [Cloth](#cloth) | [Paper](#paper) | [Bubble](#bubble) | [Swarm](#swarm) | [Smoke](#smoke) | [Burn](#burn) | [Construction](#construction) | [Workspace transitions](#workspace-transitions) | [Rotation](#rotation) | [Planet Hop](#planet-hop) | [Cube](#cube) | [Lava](#lava) | [Wallpaper effects](#wallpaper-effects) | [Complete default configuration](#complete-default-configuration)
+**Jump to:** [Window animations](#window-animations) | [Custom shader effects](#custom-shader-effects) | [Liquid](#liquid) | [Paper](#paper) | [Cloth](#cloth) | [Swarm](#swarm) | [Bubble](#bubble) | [Smoke](#smoke) | [Burn](#burn) | [Construction](#construction) | [Workspace transitions](#workspace-transitions) | [Rotation](#rotation) | [Planet Hop](#planet-hop) | [Cube](#cube) | [Lava](#lava) | [Wallpaper effects](#wallpaper-effects) | [Complete default configuration](#complete-default-configuration)
 
 ### Window animations
 
@@ -18,7 +18,7 @@ Lua table: `window`.
 |---|---|---|---|
 | `enabled` | `true` | `true`, `false` | Turns window movement, opening and closing effects on or off. |
 | `during_workspace_switch` | `false` | `true`, `false` | Shows window effects during workspace switches. When off, windows use Hyprland's normal appearance where available until the switch ends. |
-| `style` | `"liquid"` | `liquid`, `paper`, `cloth`, `swarm`, `bubble`, `smoke`, `burn`, `construction` | Chooses the window animation: `liquid` flows like water, `paper` crumples, `cloth` drapes like a curtain, `swarm` scatters into little creatures, `bubble` becomes a soap bubble, `smoke` turns to smoke, `burn` burns away like a page, and `construction` has a tiny crew build the window. Liquid, Paper, Cloth, Bubble, Burn and Construction use their bundled packages. Remove any former `backend` settings for these styles. If a package is unavailable, denied, or faults, ordinary compositor presentation remains. Bubble has no bundled effect for resizing alone. |
+| `style` | `"none"` | `liquid`, `paper`, `cloth`, `swarm`, `bubble`, `smoke`, `burn`, `construction`, `none` | Chooses the window animation: `liquid` flows like water, `paper` crumples, `cloth` drapes like a curtain, `swarm` scatters into little creatures, `bubble` becomes a soap bubble, `smoke` turns to smoke, `burn` burns away like a page, and `construction` has a tiny crew build the window. `none` leaves windows to Hyprland except for events with their own `effect`. Liquid, Paper, Cloth, Swarm, Bubble, Smoke, Burn and Construction use their bundled packages. If a package is unavailable, denied, or faults, ordinary compositor presentation remains. Bubble has no bundled effect for resizing alone. |
 | `movement.enabled` | `true` | `true`, `false` | Turns window movement effects on or off without changing opening or closing effects. |
 | `movement.workspace_movement` | `true` | `true`, `false` | Lets workspace slides trigger window movement effects. Turning this off does not affect ordinary movement, opening or closing. |
 | `open.enabled` | `true` | `true`, `false` | Turns the selected window opening effect on or off without affecting movement. |
@@ -62,6 +62,40 @@ Shared by moving, opening and closing: `window.options.liquid`. To change a valu
 | `side` | `"auto"` | `auto`, `nearest`, `origin`, `top`, `bottom`, `left`, `right` | **Closing:** Chooses where the window drains away: `auto` uses the side where it appeared, `nearest` the nearest valid edge, `origin` the edge it opened from, or a fixed edge. An unusable choice falls back to normal edge selection. |
 | `splash` | `true` | `true`, `false` | **Closing:** Shows a small splash at the edge where the window closes. Turning this off removes the closing liquid. |
 
+### Paper
+
+Shared by moving, opening and closing: `window.options.paper`. To change a value for one animation only, set it under `window.open.options.paper`, `window.close.options.paper` or `window.movement.options.paper`.
+
+| Setting | Default | Values | What it does |
+|---|---|---|---|
+| `weight` | `0.45` | 0–1 | **Moving:** Changes how heavy the paper feels while sliding. Lower values curl more easily; higher values behave like stiff cardstock. |
+| `friction` | `0.55` | 0–1 | **Moving:** Changes how much table friction rotates the window while sliding. Zero prevents rotation; higher values swing more strongly. |
+| `duration` | opening `600`, closing `500` | ≥ 0 | **Opening:** How long the paper ball takes to unfold into the window, in milliseconds.<br>**Closing:** How long the window takes to crumple into a paper ball and vanish, in milliseconds. |
+| `crumpliness` | `0.6` | 0–1 | **Opening and closing:** How strongly the window is gathered and creased into a paper ball. |
+| `shading` | `0.7` | 0–1 | **Opening and closing:** How strong the lighting and fold shadows appear on the paper. Zero leaves the folds unlit. |
+| `variation` | `0.5` | 0–1 | **Opening and closing:** How much the position, strength and timing of the crumpling vary between animations. Even at zero, animations differ slightly. |
+| `fold_density` | `0.55` | 0–1 | **Opening and closing:** How closely spaced the paper folds are. Lower values make broad folds; higher values make more closely spaced creases. |
+| `paper_stiffness` | `0.72` | 0–1 | **Opening and closing:** How strongly the paper resists bending and forming creases. If set, this overrides the shared `stiffness` for this animation. |
+| `crumple_size` | `0.18` | 0.1–0.45 | **Opening and closing:** How large the crumpled paper ball is relative to the window. Higher values make a larger ball. |
+| `crumple_origin` | `"center"` | `center`, `random`, `cursor`, `left`, `right`, `top`, `bottom` | **Opening and closing:** Where the paper gathers into a ball. `cursor` uses the nearest point on the window to the pointer; `random` chooses a different position. |
+| `force_direction` | `"inward"` | `inward`, `directional`, `rotational` | **Opening and closing:** How the paper gathers: `inward` pulls toward the chosen origin, `directional` favors one direction, and `rotational` adds twisting. |
+| `rotation_intensity` | `0.22` | 0–1 | **Opening and closing:** How much the paper twists as it is crumpled. |
+| `settling` | `0.45` | 0–1 | **Opening and closing:** How quickly paper motion settles and how much folded layers resist sliding. If set, this overrides the shared `settle_damping` for this animation. |
+| `simulation_quality` | `"adaptive"` | `adaptive`, `low`, `medium`, `high` | **Opening and closing:** How much detail appears in the paper folds. `adaptive` uses the bundled paper package's default quality (Low) rather than choosing by window size or workload; `low`, `medium`, and `high` select that detail directly. Higher detail can cost more performance. |
+| `stiffness` | `0.75` | 0–1 | How strongly the window resists bending while moving or resizing. If set, this also supplies opening and closing stiffness unless those settings override it. |
+| `inertia` | `0.45` | 0–1 | How long bends keep moving after the window changes direction or size. Zero minimizes leftover motion; higher values make it linger longer. |
+| `settle_damping` | `0.8` | 0–1 | How quickly bends settle after the window moves or resizes. If set, this also supplies opening and closing settling unless those settings override it. |
+| `resize.fold_intensity` | `0.6` | 0–1 | How strongly the window buckles and folds as it is made smaller. Zero removes these folds. |
+| `resize.curl_intensity` | `0.45` | 0–1 | How strongly the window edges curl as it is made larger. Zero removes these curls. |
+| `resize.crease_density` | `0.5` | 0–1 | How close together folds appear when the window is made smaller. Lower values make broad folds; higher values make finer pleats. |
+
+**Opening only** (`window.open.options.paper`)
+
+| Setting | Default | Values | What it does |
+|---|---|---|---|
+| `unfold_tension` | `0.62` | 0–1 | How strongly the folded paper is pulled open as the window appears. |
+| `crease_persistence` | `0.62` | 0–1 | How long creases remain visible as the paper unfolds. Higher values make them flatten more slowly. |
+
 ### Cloth
 
 Shared by moving, opening and closing: `window.options.cloth`. To change a value for one animation only, set it under `window.open.options.cloth`, `window.close.options.cloth` or `window.movement.options.cloth`.
@@ -80,47 +114,24 @@ Shared by moving, opening and closing: `window.options.cloth`. To change a value
 | `edge_bounds` | `"screen"` | `screen`, `work_area` | **Opening:** Chooses whether the remembered opening edge uses the screen or the work area, which is the screen minus bars and reserved areas.<br>**Closing:** Chooses whether the closing edge is selected from the screen or the work area, which is the screen minus bars and reserved areas. The cloth still travels beyond the screen before disappearing. |
 | `side` | `"auto"` | `auto`, `nearest`, `origin`, `top`, `bottom`, `left`, `right` | **Closing:** Chooses where the window leaves: `auto` uses the side where it appeared, `nearest` the nearest valid edge, `origin` the edge it opened from, or a fixed edge. An unusable choice falls back to normal edge selection. |
 
-### Paper
+### Swarm
 
-Shared by moving, opening and closing: `window.options.paper`. To change a value for one animation only, set it under `window.open.options.paper` or `window.close.options.paper`.
-
-| Setting | Default | Values | What it does |
-|---|---|---|---|
-| `duration` | opening `600`, closing `500` | ≥ 0 | **Opening:** How long the paper ball takes to unfold into the window, in milliseconds.<br>**Closing:** How long the window takes to crumple into a paper ball and vanish, in milliseconds. |
-| `crumpliness` | `0.6` | 0–1 | How strongly the window is gathered and creased into a paper ball. |
-| `shading` | `0.7` | 0–1 | How strong the lighting and fold shadows appear on the paper. Zero leaves the folds unlit. |
-| `variation` | `0.5` | 0–1 | How much the position, strength and timing of the crumpling vary between animations. Even at zero, animations differ slightly. |
-| `fold_density` | `0.55` | 0–1 | How closely spaced the paper folds are. Lower values make broad folds; higher values make more closely spaced creases. |
-| `paper_stiffness` | `0.72` | 0–1 | How strongly the paper resists bending and forming creases. If set, this overrides the shared `stiffness` for this animation. |
-| `crumple_size` | `0.18` | 0.1–0.45 | How large the crumpled paper ball is relative to the window. Higher values make a larger ball. |
-| `crumple_origin` | `"center"` | `center`, `random`, `cursor`, `left`, `right`, `top`, `bottom` | Where the paper gathers into a ball. `cursor` uses the nearest point on the window to the pointer; `random` chooses a different position. |
-| `force_direction` | `"inward"` | `inward`, `directional`, `rotational` | How the paper gathers: `inward` pulls toward the chosen origin, `directional` favors one direction, and `rotational` adds twisting. |
-| `rotation_intensity` | `0.22` | 0–1 | How much the paper twists as it is crumpled. |
-| `settling` | `0.45` | 0–1 | How quickly paper motion settles and how much folded layers resist sliding. If set, this overrides the shared `settle_damping` for this animation. |
-| `simulation_quality` | `"adaptive"` | `adaptive`, `low`, `medium`, `high` | How much detail appears in the paper folds. `adaptive` uses the bundled paper package's default quality (Low) rather than choosing by window size or workload; `low`, `medium`, and `high` select that detail directly. Higher detail can cost more performance. |
-| `stiffness` | `0.75` | 0–1 | How strongly the window resists bending while moving or resizing. If set, this also supplies opening and closing stiffness unless those settings override it. |
-| `inertia` | `0.45` | 0–1 | How long bends keep moving after the window changes direction or size. Zero minimizes leftover motion; higher values make it linger longer. |
-| `settle_damping` | `0.8` | 0–1 | How quickly bends settle after the window moves or resizes. If set, this also supplies opening and closing settling unless those settings override it. |
-| `move.style` | `"flutter"` | `flutter`, `glide` | How the window moves: `flutter` lifts and ripples it, while `glide` keeps it close to the desktop. |
-| `move.flutter.air_resistance` | `0.65` | 0–1 | How much moving and changing direction bend the fluttering window as if caught by air. Zero removes this effect. |
-| `move.flutter.intensity` | `0.5` | 0–1 | How strongly the window bends and ripples as it flutters during movement. Zero removes these bends but does not stop the window lifting. |
-| `move.flutter.frequency` | `1.2` | 0.1–4 | How quickly ripples pass across the fluttering window. Higher values make them faster and closer together. |
-| `move.flutter.lift` | `0.3` | 0–1 | How far the fluttering window appears to lift from the desktop, including its shadow. Zero keeps it at desktop level. |
-| `move.flutter.torsion` | `0.4` | 0–1 | How much the fluttering window twists when it accelerates or changes direction. Zero turns off twisting. |
-| `move.glide.friction` | `0.6` | 0–1 | How quickly bends and curls flatten while the window glides. Higher values make them settle sooner. |
-| `move.glide.corner_lift` | `0.25` | 0–1 | How much the corners lift when the gliding window accelerates. Zero keeps them down. |
-| `move.glide.edge_curl` | `0.3` | 0–1 | How much the leading edge curls as the window glides. Zero removes the curl. |
-| `move.glide.shadow_separation` | `0.2` | 0–1 | How far the shadow appears from raised edges and corners while the window glides. Zero removes the separation. |
-| `resize.fold_intensity` | `0.6` | 0–1 | How strongly the window buckles and folds as it is made smaller. Zero removes these folds. |
-| `resize.curl_intensity` | `0.45` | 0–1 | How strongly the window edges curl as it is made larger. Zero removes these curls. |
-| `resize.crease_density` | `0.5` | 0–1 | How close together folds appear when the window is made smaller. Lower values make broad folds; higher values make finer pleats. |
-
-**Opening only** (`window.open.options.paper`)
+Shared by moving, opening and closing: `window.options.swarm`. To change a value for one animation only, set it under `window.open.options.swarm`, `window.close.options.swarm` or `window.movement.options.swarm`.
 
 | Setting | Default | Values | What it does |
 |---|---|---|---|
-| `unfold_tension` | `0.62` | 0–1 | How strongly the folded paper is pulled open as the window appears. |
-| `crease_persistence` | `0.62` | 0–1 | How long creases remain visible as the paper unfolds. Higher values make them flatten more slowly. |
+| `duration` | automatic | ≥ 0 | **Opening:** Changes how long the swarm takes to arrive and form the window, in milliseconds.<br>**Closing:** Changes how long the swarm takes to break up and leave the window, in milliseconds. |
+| `lone_window_sides` | `"all"` | comma-separated list of: `top`, `bottom`, `left`, `right`; `all` selects every one | **Opening:** Chooses the screen sides creatures enter from for the first window on a workspace. Later windows use the side where they appear.<br>**Closing:** Chooses the screen sides creatures leave through for the last window on a workspace. Other windows use the side where they sit. |
+| `sprite` | `"spider"` | text | Changes the creatures that carry the window. Use a sprite name from the sprites directory, with or without .png, or a PNG path; the image must have four columns and two rows of frames, with transparency shaping each creature. |
+| `count` | `250` | 1–400 | Changes how many creatures carry each window. Fewer creatures carry larger pieces. |
+| `speed` | `1400` | 100–6000 | Changes how fast the creatures travel, in pixels per second. |
+| `stagger` | `0.6` | 0–3 | Spreads the creatures' arrivals or departures over this many seconds in random order. Moving a window releases them over half that time; zero makes them move together. |
+| `cohesion` | `0.5` | 0–1 | Changes how closely nearby creatures travel together. Zero lets each find its own way. |
+| `separation` | `0.5` | 0–1 | Changes how much creatures avoid and bump into each other. Zero lets them pass through each other. |
+| `agility` | `0.5` | 0–1 | Changes how quickly creatures accelerate and turn. Higher values keep them together during faster movement; lower values let them spread out and trail farther behind. |
+| `settling` | `0.5` | 0–1 | Changes how quickly creatures regroup and merge back into the window. Lower values make them mill about longer. |
+| `wander` | `0.5` | 0–1 | Changes how much creatures wander and hesitate on their way. Zero makes them follow their routes steadily. |
+| `variation` | `0.5` | 0–1 | Changes how much creatures differ in speed, grip and curved paths. Zero makes them travel straight and alike. |
 
 ### Bubble
 
@@ -150,37 +161,17 @@ Shared by moving, opening and closing: `window.options.bubble`. To change a valu
 | `buoyancy` | `1` | 0–2 | How strongly small bubbles drift upward. Zero removes upward drift, but bubbles can still move with the liquid or when they touch. |
 | `linger` | `0.5` | 0–1 | How long small bubbles last before popping. Higher values leave them around the opened window longer, but all pop within the animation duration. |
 
-### Swarm
-
-Shared by moving, opening and closing: `window.options.swarm`. To change a value for one animation only, set it under `window.open.options.swarm`, `window.close.options.swarm` or `window.movement.options.swarm`.
-
-| Setting | Default | Values | What it does |
-|---|---|---|---|
-| `duration` | automatic | ≥ 0 | **Opening:** Changes how long the swarm takes to arrive and form the window, in milliseconds.<br>**Closing:** Changes how long the swarm takes to break up and leave the window, in milliseconds. |
-| `lone_window_sides` | `"all"` | comma-separated list of: `top`, `bottom`, `left`, `right`; `all` selects every one | **Opening:** Chooses the screen sides creatures enter from for the first window on a workspace. Later windows use the side where they appear.<br>**Closing:** Chooses the screen sides creatures leave through for the last window on a workspace. Other windows use the side where they sit. |
-| `sprite` | `"spider"` | text | Changes the creatures that carry the window. Use a sprite name from the sprites directory, with or without .png, or a PNG path; the image must have four columns and two rows of frames, with transparency shaping each creature. |
-| `count` | `250` | 1–400 | Changes how many creatures carry each window. Fewer creatures carry larger pieces. |
-| `speed` | `1400` | 100–6000 | Changes how fast the creatures travel, in pixels per second. |
-| `stagger` | `0.6` | 0–3 | Spreads the creatures' arrivals or departures over this many seconds in random order. Moving a window releases them over half that time; zero makes them move together. |
-| `cohesion` | `0.5` | 0–1 | Changes how closely nearby creatures travel together. Zero lets each find its own way. |
-| `separation` | `0.5` | 0–1 | Changes how much creatures avoid and bump into each other. Zero lets them pass through each other. |
-| `agility` | `0.5` | 0–1 | Changes how quickly creatures accelerate and turn. Higher values keep them together during faster movement; lower values let them spread out and trail farther behind. |
-| `settling` | `0.5` | 0–1 | Changes how quickly creatures regroup and merge back into the window. Lower values make them mill about longer. |
-| `wander` | `0.5` | 0–1 | Changes how much creatures wander and hesitate on their way. Zero makes them follow their routes steadily. |
-| `variation` | `0.5` | 0–1 | Changes how much creatures differ in speed, grip and curved paths. Zero makes them travel straight and alike. |
-
 ### Smoke
 
 Shared by moving, opening and closing: `window.options.smoke`. To change a value for one animation only, set it under `window.open.options.smoke`, `window.close.options.smoke` or `window.movement.options.smoke`.
 
 | Setting | Default | Values | What it does |
 |---|---|---|---|
-| `backend` | `"native"` | `native`, `package` | **Moving:** Chooses whether movement uses the native smoke renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native renderer for this case only.<br>**Opening:** Chooses whether opening uses the native smoke renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native renderer for this case only.<br>**Closing:** Chooses whether closing uses the native smoke renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native renderer for this case only. |
 | `strength` | `0.85` | 0–1.5 | **Moving:** Changes how readily a moving window unravels into smoke. At zero, movement does not transform the window; opening and closing are unaffected. |
 | `turbulence` | `0.65` | 0–1 | Changes the strength of rolling folds and curling wisps in the smoke. |
 | `trail` | `0.65` | 0–1 | **Moving:** Changes how much window-colored smoke a moving window leaves behind. Zero stops new smoke from appearing in the trail; existing wisps still fade naturally. |
 | `duration` | opening `1400`, closing `1600` | ≥ 0 | **Opening:** Sets how long smoke takes to gather and form the opening window, in milliseconds.<br>**Closing:** Sets how long the closing window takes to gather into smoke and leave, in milliseconds. Trailing wisps can fade briefly afterward. |
-| `direction` | opening `"inside"`, closing `"bottom"` | `inside`, `top`, `bottom`, `left`, `right` | **Opening:** Chooses where opening smoke comes from: `inside` starts at a random point inside the window, while an edge streams smoke from that screen edge. An edge the window does not face uses liquid's opening-edge choice instead.<br>**Closing:** Chooses where closing smoke goes: `inside` gathers it at a random point in the window; an edge draws it toward that screen edge. An edge the window does not face uses liquid's closing-edge choice instead. |
+| `direction` | opening `"inside"`, closing `"bottom"` | `inside`, `top`, `bottom`, `left`, `right` | **Opening:** Chooses where opening smoke comes from: `inside` starts at a random point inside the window, while an edge streams smoke from that screen edge. An edge the window does not face uses liquid's `default_animation_edge` choice instead.<br>**Closing:** Chooses where closing smoke goes: `inside` gathers it at a random point in the window; an edge draws it toward that screen edge. An edge the window does not face uses liquid's `default_animation_edge` choice instead. |
 | `color` | `0x00000000` | `0xAARRGGBB` | Tints the smoke body and wisps while retaining some window color. The color's alpha controls tint strength rather than smoke opacity; zero alpha uses the window's colors. |
 | `density` | `1` | 0.25–2 | Changes how thick and layered the smoke looks. Lower values make the body lighter and wispier; thin outer smoke remains translucent. |
 | `variation` | `0.5` | 0–1 | Changes how much the smoke's shape, movement, density and wisps vary between windows and animations. Zero makes animations alike while keeping natural motion and respecting the chosen directions. |
@@ -208,6 +199,15 @@ Shared by moving, opening and closing: `window.options.burn`. To change a value 
 | Setting | Default | Values | What it does |
 |---|---|---|---|
 | `duration` | opening `1000`, closing `1500` | ≥ 0 | **Opening:** Sets how long the opening takes to burn a hole that reveals the window, in milliseconds. Zero skips the plugin transition.<br>**Closing:** Sets how long the closing window takes to burn away, in milliseconds. Detached pieces cool separately; zero skips the plugin transition. |
+| `version` | `1` | 1–2 | Selects the Burn effect: 1 is the original, and 2 is the newer version, which simulates the fire, torn paper and debris on the GPU. |
+| `fire.color` | `0x00000000` | `0xAARRGGBB` | Tints Burn flames, embers and the wallpaper trail. Use #0088ff for blue. Alpha controls tint strength; zero keeps the original orange fire. |
+| `fire.distance` | `0` | 0–4000 | Sets how far behind a moving window its fire lasts, in pixels. The char and embers end with it. Zero lets the fire burn out by itself. Burn version 2 only. |
+| `fire.size` | `1` | 0–3 | Changes how high the flames plume and how many embers they throw. Zero removes both. Burn version 2 only. |
+| `fire.lifetime` | `0` | 0–5 | Sets the burn duration in seconds for the paper edge left by a move or resize. Zero uses automatic timing. Fire distance still limits the visible trail. Burn version 2 only. |
+| `finish` | `"ember"` | `ember`, `scorch`, `erradicate` | Sets how the wallpaper is left after the window burns: ember leaves char and cracks, scorch preserves the print, and erradicate leaves literal black holes. |
+| `char.color` | `0x00000000` | `0xAARRGGBB` | Tints the burnt, charred surface the fire leaves. Alpha controls tint strength; zero keeps the original brown and gray. Burn version 2 only. |
+| `char.opacity` | `1` | 0–1 | Changes how solid the burnt, charred surface looks. Zero hides it and leaves only the flames, embers and flying pieces. Burn version 2 only. |
+| `char.lifetime` | `0` | 0–5 | Sets how long the char stays visible after the burning ends, including its fade, in seconds. Zero keeps the automatic timing. Burn version 2 only. |
 | `variation` | `0.7` | 0–1 | Changes how unevenly the fire spreads across the window. |
 | `fragment_density` | `0.55` | 0–1 | Changes how many pieces break away from the burning window or wallpaper. Zero stops the pieces. |
 | `ember_density` | `0.65` | 0–1 | Changes how many glowing embers appear. Zero turns them off. |
@@ -253,8 +253,8 @@ Lua table: `workspace`.
 | Setting | Default | Values | What it does |
 |---|---|---|---|
 | `enabled` | `false` | `true`, `false` | Turns workspace transition effects on or off independently of window animations. |
-| `style` | `"rotation"` | `rotation`, `planet_hop`, `cube`, `lava` | Chooses the workspace transition: `rotation`, `planet_hop`, `cube` or `lava`. Invalid names are rejected. |
-| `effect` | `""` | text | Selects a custom shader transition using the path to its manifest. An empty string uses the selected workspace style. Rotation uses its bundled package by default. |
+| `style` | `"none"` | `rotation`, `planet_hop`, `cube`, `lava`, `none` | Chooses the workspace transition: `rotation`, `planet_hop`, `cube` or `lava`. `none` leaves workspace changes to Hyprland. Invalid names are rejected. |
+| `effect` | `""` | text | Selects a custom shader transition using the path to its manifest. An empty string uses the selected workspace style. Rotation, Planet Hop, Cube, and Lava use their bundled packages by default. |
 | `effect_parameters` | `"{}"` | text | Changes the selected custom transition by overriding its declared shader parameters with a JSON object. |
 | `effect_duration` | `600` | 0–60000 | Sets the custom shader transition length in milliseconds. Zero uses the selected workspace style instead. |
 
@@ -280,8 +280,7 @@ Lua table: `workspace.options.planet_hop`.
 
 | Setting | Default | Values | What it does |
 |---|---|---|---|
-| `backend` | `"native"` | `native`, `package` | Chooses whether the planet_hop workspace transition uses the native renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native transition. |
-| `window_mode` | `"surface"` | `surface`, `floating`, `fade` | Changes how windows travel: `surface` places them on the planet, `floating` lifts them above it, and `fade` fades them during the hop. |
+| `window_mode` | `"surface"` | `surface`, `floating`, `fade` | Changes how windows travel: `surface` places them on the planet, `floating` lifts them above it, and `fade` fades them during the hop. Floating windows are only supported with the `monitor`, `all`, and `solar_system` layouts. |
 | `overlay_mode` | `"fade"` | `world`, `hud`, `fade` | Changes how bars and overlays appear: `world` places them in the scene, `hud` keeps them aligned with the screen, and `fade` fades them during the hop. |
 | `planet_layout` | `"focused"` | `focused`, `monitor`, `all`, `solar_system` | Chooses which workspaces appear as planets: `focused` shows only the start and destination, `monitor` shows every workspace on this monitor, `all` shows every workspace on every monitor, and `solar_system` shows them all arranged like a solar system. |
 | `duration` | `800` | ≥ 0 | Sets the total journey time in milliseconds, even when skipping workspaces. Zero skips the animation. |
@@ -323,7 +322,6 @@ Lua table: `workspace.options.cube`.
 
 | Setting | Default | Values | What it does |
 |---|---|---|---|
-| `backend` | `"native"` | `native`, `package` | Chooses whether the cube workspace transition uses the native renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native transition. |
 | `variant` | `"solid"` | `solid`, `inside_out` | Changes where workspaces appear: `solid` uses the outside faces of a cube, while `inside_out` uses the walls of a room. |
 | `duration` | `600` | ≥ 0 | Sets how long the cube turn takes in milliseconds. Zero skips the transition. |
 | `curve` | `"default"` | text | Changes the pace of the turn using an animation curve name, as defined with hl.curve. An unknown name keeps the previous valid curve, or uses the default if none was valid. |
@@ -341,7 +339,6 @@ Lua table: `workspace.options.lava`.
 
 | Setting | Default | Values | What it does |
 |---|---|---|---|
-| `backend` | `"native"` | `native`, `package` | Chooses whether the lava workspace transition uses the native renderer (`native`, the default) or its bundled effect package (`package`). A missing or faulting package falls back to the native transition. |
 | `variant` | `"crust_plates"` | `cooling_flow`, `basalt_flow`, `pahoehoe`, `crust_plates` | Chooses the lava appearance: `cooling_flow` flows and hardens, `basalt_flow` forms dark cracked rock, `pahoehoe` makes rolling folds, and `crust_plates` makes drifting plates. Only the selected variant's settings apply. |
 | `window_behavior` | `"melt_with_workspace"` | `melt_with_workspace`, `burn_up` | Changes how windows melt: `melt_with_workspace` carries them with the desktop, while `burn_up` burns away outgoing windows as the rest of the desktop melts. |
 | `viscosity` | `0.72` | 0–1 | Makes the flowing desktop look thicker and hold together more. |
@@ -393,23 +390,25 @@ hl.config({
         ["hyprimate"] = {
             window = {
                 options = {
-                    smoke = {
-                        backend = "native",
-                        strength = 0.85,
-                        turbulence = 0.65,
-                        trail = 0.65,
-                        -- duration = 1400,
-                        -- direction = "inside",
-                        color = 0x00000000,
-                        density = 1,
-                        variation = 0.5,
-                    },
                     construction = {
                         -- duration = 620,
                         worker_size = 1,
                     },
                     burn = {
                         -- duration = 1000,
+                        version = 1,
+                        fire = {
+                            color = 0x00000000,
+                            distance = 0,
+                            size = 1,
+                            lifetime = 0,
+                        },
+                        finish = "ember",
+                        char = {
+                            color = 0x00000000,
+                            opacity = 1,
+                            lifetime = 0,
+                        },
                         variation = 0.7,
                         fragment_density = 0.55,
                         ember_density = 0.65,
@@ -418,6 +417,30 @@ hl.config({
                         gravity_strength = 300,
                         scorch_lifetime = 1.4,
                         healing_duration = 1.8,
+                    },
+                    paper = {
+                        weight = 0.45,
+                        friction = 0.55,
+                        -- duration = 600,
+                        crumpliness = 0.6,
+                        shading = 0.7,
+                        variation = 0.5,
+                        fold_density = 0.55,
+                        -- paper_stiffness = 0.72,
+                        crumple_size = 0.18,
+                        crumple_origin = "center",
+                        force_direction = "inward",
+                        rotation_intensity = 0.22,
+                        -- settling = 0.45,
+                        simulation_quality = "adaptive",
+                        stiffness = 0.75,
+                        inertia = 0.45,
+                        settle_damping = 0.8,
+                        resize = {
+                            fold_intensity = 0.6,
+                            curl_intensity = 0.45,
+                            crease_density = 0.5,
+                        },
                     },
                     liquid = {
                         strength = 0.65,
@@ -456,43 +479,15 @@ hl.config({
                         transparency = 0.88,
                         -- duration = 1000,
                     },
-                    paper = {
-                        -- duration = 600,
-                        crumpliness = 0.6,
-                        shading = 0.7,
+                    smoke = {
+                        strength = 0.85,
+                        turbulence = 0.65,
+                        trail = 0.65,
+                        -- duration = 1400,
+                        -- direction = "inside",
+                        color = 0x00000000,
+                        density = 1,
                         variation = 0.5,
-                        fold_density = 0.55,
-                        -- paper_stiffness = 0.72,
-                        crumple_size = 0.18,
-                        crumple_origin = "center",
-                        force_direction = "inward",
-                        rotation_intensity = 0.22,
-                        -- settling = 0.45,
-                        simulation_quality = "adaptive",
-                        stiffness = 0.75,
-                        inertia = 0.45,
-                        settle_damping = 0.8,
-                        move = {
-                            style = "flutter",
-                            flutter = {
-                                air_resistance = 0.65,
-                                intensity = 0.5,
-                                frequency = 1.2,
-                                lift = 0.3,
-                                torsion = 0.4,
-                            },
-                            glide = {
-                                friction = 0.6,
-                                corner_lift = 0.25,
-                                edge_curl = 0.3,
-                                shadow_separation = 0.2,
-                            },
-                        },
-                        resize = {
-                            fold_intensity = 0.6,
-                            curl_intensity = 0.45,
-                            crease_density = 0.5,
-                        },
                     },
                     swarm = {
                         -- duration = 0,
@@ -511,7 +506,7 @@ hl.config({
                 },
                 enabled = true,
                 during_workspace_switch = false,
-                style = "liquid",
+                style = "none",
                 open = {
                     effect = "",
                     effect_parameters = "{}",
@@ -582,13 +577,20 @@ hl.config({
             },
             workspace = {
                 enabled = false,
-                style = "rotation",
+                style = "none",
                 effect = "",
                 effect_parameters = "{}",
                 effect_duration = 600,
                 options = {
+                    rotation = {
+                        duration = 600,
+                        curve = "default",
+                        gap_fill_style = "still",
+                        gap_fill_color = 0xff000000,
+                        gap_fill_blur = 0,
+                        keep_overlays_static = false,
+                    },
                     planet_hop = {
-                        backend = "native",
                         window_mode = "surface",
                         overlay_mode = "fade",
                         planet_layout = "focused",
@@ -626,7 +628,6 @@ hl.config({
                         depth_source = "",
                     },
                     cube = {
-                        backend = "native",
                         variant = "solid",
                         duration = 600,
                         curve = "default",
@@ -640,7 +641,6 @@ hl.config({
                         },
                     },
                     lava = {
-                        backend = "native",
                         variant = "crust_plates",
                         window_behavior = "melt_with_workspace",
                         viscosity = 0.72,
@@ -676,14 +676,6 @@ hl.config({
                             plate_compression = 0.25,
                             submelt_visibility = 0.45,
                         },
-                    },
-                    rotation = {
-                        duration = 600,
-                        curve = "default",
-                        gap_fill_style = "still",
-                        gap_fill_color = 0xff000000,
-                        gap_fill_blur = 0,
-                        keep_overlays_static = false,
                     },
                 },
             },

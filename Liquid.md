@@ -20,7 +20,7 @@ Windows feel fluid, elastic, and alive—stretching and bending as you drag them
 
 ## Quick Setup
 
-Liquid is Hyprimate's default window style. Here's an example with slightly snappier elasticity and edge alignment inside your status bar (`work_area`):
+Select Liquid with `style = "liquid"`. Here's an example with slightly snappier elasticity and edge alignment inside your status bar (`work_area`):
 
 ```lua
 hl.config({
